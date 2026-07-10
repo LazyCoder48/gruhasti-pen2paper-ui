@@ -1,0 +1,62 @@
+<div class="admin-shell">
+  <nav class="admin-nav">
+    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/admin/inventory" routerLinkActive="active">Inventory</a>
+    <a routerLink="/" class="back-link"><i class="pi pi-arrow-left"></i> Back to store</a>
+  </nav>
+
+  <div class="admin-body">
+    <div class="admin-header">
+      <h1>Inventory</h1>
+      <p class="subtitle">Sorted by stock, lowest first</p>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="hint">Loading inventory…</p>
+    } @else {
+      <p-table [value]="items()" styleClass="inventory-table" [tableStyle]="{ 'min-width': '100%' }">
+        <ng-template #header>
+          <tr>
+            <th>Product</th>
+            <th>Variant</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-item>
+          <tr [class]="stockLevel(item.stock)">
+            <td>{{ item.productName }}</td>
+            <td>{{ item.variant }}</td>
+            <td>{{ item.sku || '—' }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>
+              <p-tag styleClass="stock-badge" [severity]="stockSeverity(item.stock)">{{ item.stock }}</p-tag>
+            </td>
+            <td class="adjust-cell">
+              <input
+                type="number"
+                min="0"
+                [value]="draftValue(item)"
+                (input)="setDraft(item, $any($event.target).value)"
+              />
+              <p-button
+                [label]="savingKey() === key(item) ? 'Saving…' : 'Update'"
+                size="small"
+                [disabled]="savingKey() === key(item) || draftValue(item) === item.stock"
+                (onClick)="applyAdjustment(item)"
+              />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </div>
+</div>

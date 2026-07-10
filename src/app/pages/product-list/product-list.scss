@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.plp-header {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 22px 34px 0;
+}
+
+.breadcrumb {
+  font: 500 12.5px 'Hanken Grotesk';
+  color: #9A9AAA;
+
+  span {
+    color: #26262E;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 32px;
+    color: #26262E;
+    margin: 0;
+  }
+
+  .count {
+    font: 500 13px 'Hanken Grotesk';
+    color: #7A7A86;
+    margin-left: 10px;
+  }
+}
+
+:host ::ng-deep .sort-select {
+  border: 1px solid #E1DFD4;
+  background: #FFFFFF !important;
+  border-radius: 10px;
+
+  .p-select-label {
+    padding: 10px 14px;
+    font: 600 13px 'Hanken Grotesk';
+    color: #55556A;
+  }
+}
+
+.plp-body {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 18px 34px 40px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.filters {
+  width: 240px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 800 13px 'Hanken Grotesk';
+  color: #26262E;
+  margin-bottom: 14px;
+}
+
+:host ::ng-deep .clear-link.p-button {
+  padding: 0;
+
+  .p-button-label {
+    font: 600 12px 'Hanken Grotesk';
+  }
+}
+
+.group-label {
+  font: 700 11px 'Hanken Grotesk';
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9A9AAA;
+  margin-bottom: 10px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px 'Hanken Grotesk';
+  color: #3A3A48;
+  margin-bottom: 9px;
+  cursor: pointer;
+
+  input {
+    width: 17px;
+    height: 17px;
+    accent-color: #37417F;
+    cursor: pointer;
+  }
+}
+
+.divider {
+  height: 1px;
+  background: #EDEBE2;
+  margin: 16px 0;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #37417F;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font: 600 12px 'Hanken Grotesk';
+  color: #55556A;
+  margin-top: 6px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 13px 'Hanken Grotesk';
+  color: #3A3A48;
+  cursor: pointer;
+}
+
+.results {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+:host ::ng-deep .active-chip.p-chip {
+  background: #E2E4F2 !important;
+  border-radius: 8px;
+
+  .p-chip-label {
+    color: #37417F;
+    font: 600 12px 'Hanken Grotesk';
+  }
+
+  .p-chip-remove-icon {
+    color: #37417F;
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #7A7A86;
+  padding: 40px 0;
+}
+
+.product-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .product-img-wrap {
+    display: block;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+  }
+
+  .product-body {
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-name {
+    font: 700 14.5px 'Hanken Grotesk';
+    color: #26262E;
+    text-decoration: none;
+  }
+
+  .product-meta {
+    font: 500 11.5px 'Hanken Grotesk';
+    color: #9A9AAA;
+    margin: 0;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+
+    .price {
+      font: 800 18px 'Hanken Grotesk';
+      color: #26262E;
+    }
+
+    .original-price {
+      font: 500 11px 'Hanken Grotesk';
+      color: #B0B0BE;
+      text-decoration: line-through;
+    }
+  }
+
+  .stock-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 11px 'Hanken Grotesk';
+    color: #5C8A3C;
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5C8A3C;
+    }
+
+    &.low {
+      color: #B07A1E;
+
+      .dot {
+        background: #C98A2A;
+      }
+    }
+  }
+}
+
+:host ::ng-deep .product-card .btn-wishlist-toggle.p-button {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: #FFFFFF;
+
+  .p-button-icon {
+    font-size: 13px;
+  }
+}
+
+:host ::ng-deep .product-card .sale-badge.p-tag {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: #C25E3A !important;
+  color: #fff !important;
+  font: 700 10px 'Hanken Grotesk';
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+
+:host ::ng-deep .btn-add.p-button {
+  margin-top: 4px;
+  width: 100%;
+  border-radius: 999px;
+
+  .p-button-label {
+    font: 700 12.5px 'Hanken Grotesk';
+  }
+}
+
+:host ::ng-deep .qty-stepper.p-inputnumber {
+  margin-top: 4px;
+  width: 100%;
+  border-radius: 10px;
+  background: #E2E4F2;
+}
+
+:host ::ng-deep .pagination.p-paginator {
+  margin-top: 26px;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+@media (max-width: 900px) {
+  .plp-body {
+    flex-direction: column;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,48 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <div class="page-scroll">
+  <div class="orders-container">
+    <h1>Your orders</h1>
+
+    @if (loading()) {
+      <p class="hint">Loading orders…</p>
+    } @else if (orders().length === 0) {
+      <div class="empty-orders">
+        <p>You haven't placed any orders yet.</p>
+        <p-button label="Start shopping" routerLink="/products" />
+      </div>
+    } @else {
+      <div class="order-list">
+        @for (order of orders(); track order.id) {
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <div class="order-id">Order #{{ order.id.slice(-8).toUpperCase() }}</div>
+                <div class="order-date">{{ order.createdAt | date: 'medium' }}</div>
+              </div>
+              <p-tag [value]="order.status" [severity]="statusSeverity(order.status)" />
+            </div>
+
+            <div class="order-items">
+              @for (item of order.items; track item.name + item.variant + $index) {
+                <div class="order-item">
+                  <span>{{ item.name }} ({{ itemLabel(item) }}) × {{ item.quantity }}</span>
+                  <span>₹{{ item.total }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="order-footer">
+              <span>{{ order.paymentMethod }} · {{ order.paymentStatus }}</span>
+              <span class="order-total">₹{{ order.finalAmount }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  </div>
+
+  <app-footer />
+</div>

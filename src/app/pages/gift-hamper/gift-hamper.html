@@ -1,0 +1,142 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <div class="page-scroll">
+  <div class="hamper-container">
+    <h1>Build a gift hamper</h1>
+    <p class="subtitle">Pick at least 2 eligible items to bundle into a gift hamper.</p>
+
+    @if (giftHamperService.hampersInCart() > 0) {
+      <p-button
+        [text]="true"
+        severity="info"
+        size="small"
+        styleClass="hamper-count-badge"
+        (onClick)="openHampersModal()"
+        [label]="'You already have ' + giftHamperService.hampersInCart() + ' hamper(s) in your cart.'"
+      />
+    }
+
+    @if (errorMessage()) {
+      <p-message severity="error" [text]="errorMessage()" styleClass="page-message" />
+    }
+    @if (successMessage()) {
+      <p-message severity="success" [text]="successMessage()" styleClass="page-message" />
+    }
+
+    @if (loading()) {
+      <p class="hint">Loading eligible items…</p>
+    } @else if (items().length === 0) {
+      <p class="hint">No products are currently eligible for gift hampers.</p>
+    } @else {
+      <div class="hamper-body">
+        <div class="item-grid">
+          @for (item of items(); track key(item)) {
+            <label class="item-card" [class.selected]="isSelected(item)" [class.disabled]="item.availableStock === 0">
+              <input
+                type="checkbox"
+                [checked]="isSelected(item)"
+                [disabled]="item.availableStock === 0"
+                (change)="toggle(item)"
+              />
+              <img [src]="item.image" [alt]="item.productName" />
+              <div class="item-info">
+                <div class="item-name">{{ item.productName }}</div>
+                <div class="item-variant">{{ item.variant }}</div>
+                <div class="item-price">₹{{ item.price }}</div>
+                @if (item.availableStock === 0) {
+                  <div class="item-stock out">Out of stock</div>
+                } @else if (item.availableStock <= 5) {
+                  <div class="item-stock low">Only {{ item.availableStock }} left</div>
+                }
+              </div>
+            </label>
+          }
+        </div>
+
+        <div class="hamper-basket">
+          <h2>Your hamper</h2>
+
+          @if (selectedItems().length === 0) {
+            <p class="hint">Select items to start building your hamper.</p>
+          } @else {
+            <div class="basket-items">
+              @for (item of selectedItems(); track key(item)) {
+                <div class="basket-row">
+                  <span>{{ item.productName }} ({{ item.variant }})</span>
+                  <span>₹{{ item.price }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="qty-label-text">Number of hampers</div>
+            <p-inputnumber
+              [ngModel]="quantity()"
+              [min]="1"
+              [max]="availableQuantity()"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              incrementButtonIcon="pi pi-plus"
+              decrementButtonIcon="pi pi-minus"
+              inputStyleClass="qty-input"
+              styleClass="qty-stepper"
+              (onInput)="onQuantityInput($event)"
+            />
+            <p class="availability-hint">
+              Up to {{ availableQuantity() }} hamper(s) available, limited by the lowest-stock item.
+            </p>
+
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>₹{{ totalPrice() }}</span>
+            </div>
+
+            <p-button
+              [label]="creating() ? 'Adding…' : 'Add hamper to cart'"
+              [disabled]="!canCreate() || creating()"
+              [loading]="creating()"
+              styleClass="btn-create"
+              (onClick)="createHamper()"
+            />
+
+            @if (selectedItems().length < 2) {
+              <p class="validation-hint">Pick at least 2 items to build a hamper.</p>
+            }
+          }
+        </div>
+      </div>
+    }
+  </div>
+  </div>
+
+  <app-footer />
+
+  <p-dialog
+    header="Hampers in your cart"
+    [(visible)]="showHampersModal"
+    [modal]="true"
+    [dismissableMask]="true"
+    styleClass="hampers-dialog"
+  >
+    @if (loadingHampers()) {
+      <p class="hint">Loading…</p>
+    } @else if (myHampers().length === 0) {
+      <p class="hint">No hampers currently in your cart.</p>
+    } @else {
+      <div class="modal-hamper-list">
+        @for (hamper of myHampers(); track hamper.id) {
+          <div class="modal-hamper-card">
+            <div class="modal-hamper-qty">{{ hamper.inCartQuantity }} × hamper</div>
+            <ul class="modal-hamper-items">
+              @for (item of hamper.items; track item.productId + item.variant) {
+                <li>{{ item.name }} ({{ item.variant }})</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    }
+  </p-dialog>
+</div>

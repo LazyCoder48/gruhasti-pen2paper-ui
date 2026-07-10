@@ -1,0 +1,85 @@
+<div class="announcement-bar">Free delivery on orders over ₹499 · Provident Kenworth residents</div>
+
+<header class="header">
+  <div class="header-inner">
+    <a routerLink="/" class="brand">
+      <span class="logo-tile">P</span>
+      <span class="brand-name">Pen 2 Paper</span>
+    </a>
+
+    <div class="search-bar">
+      <i class="pi pi-search"></i>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+        placeholder="Search notebooks, pens, art supplies…"
+      />
+    </div>
+
+    <div class="header-actions">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/gift-hamper" class="icon-btn" title="Gift Hampers">
+          @if (giftHamper.hampersInCart() > 0) {
+            <p-overlaybadge [value]="giftHamper.hampersInCart()">
+              <i class="pi pi-gift"></i>
+            </p-overlaybadge>
+          } @else {
+            <i class="pi pi-gift"></i>
+          }
+          <span class="icon-label">Hampers</span>
+        </a>
+        <a routerLink="/wishlist" class="icon-btn" title="Wishlist">
+          @if (wishlist.count() > 0) {
+            <p-overlaybadge [value]="wishlist.count()">
+              <i class="pi pi-heart"></i>
+            </p-overlaybadge>
+          } @else {
+            <i class="pi pi-heart"></i>
+          }
+          <span class="icon-label">Wishlist</span>
+        </a>
+        <a routerLink="/cart" class="icon-btn cart-btn" title="Cart">
+          @if (cart.count() > 0) {
+            <p-overlaybadge [value]="cart.count()">
+              <i class="pi pi-shopping-cart"></i>
+            </p-overlaybadge>
+          } @else {
+            <i class="pi pi-shopping-cart"></i>
+          }
+          <span class="icon-label">Cart</span>
+        </a>
+        <a routerLink="/orders" class="icon-btn" title="Orders">
+          <i class="pi pi-box"></i>
+        </a>
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin" class="icon-btn" title="Admin">
+            <i class="pi pi-cog"></i>
+          </a>
+        }
+        <p-button label="Sign out" severity="secondary" [outlined]="true" size="small" (onClick)="auth.logout()" />
+      } @else {
+        <a routerLink="/cart" class="icon-btn cart-btn" title="Cart">
+          @if (cart.count() > 0) {
+            <p-overlaybadge [value]="cart.count()">
+              <i class="pi pi-shopping-cart"></i>
+            </p-overlaybadge>
+          } @else {
+            <i class="pi pi-shopping-cart"></i>
+          }
+          <span class="icon-label">Cart</span>
+        </a>
+        <p-button label="Sign in" size="small" (onClick)="auth.logout()" />
+      }
+    </div>
+  </div>
+
+  <nav class="category-nav">
+    <button type="button" class="dropdown-trigger" (click)="productsMenu.toggle($event)">
+      Products
+      <i class="pi pi-chevron-down"></i>
+    </button>
+    <p-menu #productsMenu [model]="productsMenuItems" [popup]="true" />
+    <a routerLink="/gift-hamper" routerLinkActive="active">Gift Hampers</a>
+  </nav>
+</header>

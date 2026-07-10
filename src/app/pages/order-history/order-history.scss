@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.orders-container {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 26px 34px 40px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: #26262E;
+  margin: 0 0 22px;
+}
+
+.hint {
+  color: #55556A;
+}
+
+.empty-orders {
+  padding: 60px 0;
+  text-align: center;
+
+  p {
+    color: #55556A;
+    margin-bottom: 16px;
+  }
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-card {
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.order-id {
+  font: 800 14px 'Hanken Grotesk';
+  color: #26262E;
+}
+
+.order-date {
+  font: 500 12px 'Hanken Grotesk';
+  color: #9A9AAA;
+  margin-top: 2px;
+}
+
+.order-items {
+  border-top: 1px solid #EDEBE2;
+  border-bottom: 1px solid #EDEBE2;
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  font: 500 13px 'Hanken Grotesk';
+  color: #55556A;
+  margin-bottom: 6px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 12.5px 'Hanken Grotesk';
+  color: #55556A;
+}
+
+.order-total {
+  font: 800 16px 'Hanken Grotesk';
+  color: #26262E;
+}

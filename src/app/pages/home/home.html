@@ -1,0 +1,81 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <div class="page-scroll">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">New term, new tools</span>
+      <h1>Tools for thinking on paper.</h1>
+      <p>Notebooks, pens and art supplies chosen for people who still love the page.</p>
+      <div class="hero-actions">
+        <p-button label="Shop notebooks" routerLink="/products" styleClass="btn-primary" />
+        <p-button label="Browse all" routerLink="/products" [outlined]="true" styleClass="btn-secondary" />
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/460x320/E2E4F2/37417F?text=Notebooks+%26+Pens" alt="Notebooks and pens" />
+    </div>
+  </section>
+
+  <!-- Category grid -->
+  <section class="category-grid">
+    @for (cat of categoryTiles; track cat.label) {
+      <a class="category-tile" routerLink="/products" [queryParams]="{ category: cat.label }">
+        <img [src]="cat.image" [alt]="cat.label" />
+        <span>{{ cat.label }}</span>
+      </a>
+    }
+  </section>
+
+  <!-- Featured products -->
+  <section class="featured-section">
+    <div class="section-header">
+      <h2>Editors' picks</h2>
+      <p-button label="View all" icon="pi pi-arrow-right" iconPos="right" routerLink="/products" [link]="true" styleClass="view-all" />
+    </div>
+    <div class="product-grid">
+      @for (p of featured(); track p.id) {
+        <div class="product-card">
+          <a [routerLink]="['/products', p.id]" class="product-img-link">
+            <img [src]="p.image" [alt]="p.name" class="product-img" />
+            @if (p.originalPrice) {
+              <span class="sale-badge">SALE</span>
+            }
+          </a>
+          <div class="product-body">
+            <a [routerLink]="['/products', p.id]" class="product-name">{{ p.name }}</a>
+            <p class="product-meta">{{ p.description }}</p>
+            <div class="price-row">
+              @if (p.originalPrice) {
+                <span class="original-price">₹{{ p.originalPrice }}</span>
+              }
+              <span class="price">₹{{ p.variants[0].price }}</span>
+            </div>
+            <div class="stock-row" [class.low]="isLowStock(p.id)">
+              <span class="dot"></span>
+              {{ isLowStock(p.id) ? 'Only ' + p.stockCount + ' left' : 'In stock' }}
+            </div>
+            <p-button label="Add to cart" styleClass="btn-add" (onClick)="addToCart(p.id)" />
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Value props -->
+  <section class="value-props">
+    @for (v of valueProps; track v.title) {
+      <div class="value-item">
+        <div class="value-icon"><i [class]="'pi ' + v.icon"></i></div>
+        <div>
+          <div class="value-title">{{ v.title }}</div>
+          <div class="value-subtitle">{{ v.subtitle }}</div>
+        </div>
+      </div>
+    }
+  </section>
+  </div>
+
+  <app-footer />
+</div>

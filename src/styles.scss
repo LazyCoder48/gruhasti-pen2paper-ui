@@ -1,0 +1,108 @@
+@import "primeicons/primeicons.css";
+
+* {
+  box-sizing : border-box;
+  margin     : 0;
+  padding    : 0;
+}
+
+body {
+  font-family      : var(--p-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif), sans-serif;
+  background-color : #f8f9fa;
+}
+
+/* App-shell layout: header and footer stay fixed to the viewport, only .page-scroll scrolls */
+.page-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #EFEDE4;
+}
+
+.page-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.p-menu .highlight-link a {
+  color: #c25e3a;
+}
+
+.icon-btn .p-overlaybadge .p-badge {
+  min-width: 16px;
+  height: 16px;
+  font-size: 10px;
+  padding: 0 3px;
+}
+
+/* Cart page */
+p-tag.hamper-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  background: #E2E4F2;
+  color: #37417F;
+  border-radius: 999px 999px 0 0;
+  padding: 0 4px;
+}
+
+.qty-stepper.p-inputnumber {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.qty-stepper .p-inputnumber-input {
+  width: 32px;
+  text-align: center;
+  padding: 0;
+  background: transparent;
+  color: #37417F;
+  font-weight: 700;
+}
+
+.qty-stepper .p-inputnumber-button {
+  background: transparent;
+  border: none;
+  color: #37417F;
+
+  &:hover {
+    background: rgba(55, 65, 127, 0.12);
+    color: #37417F;
+  }
+
+  &:active {
+    background: rgba(55, 65, 127, 0.2);
+  }
+}
+
+.btn-checkout.p-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.continue-link.p-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* Gift-hamper page */
+.hamper-count-badge.p-button.p-button-text {
+  background: #E2E4F2 !important;
+  border-radius: 999px;
+  margin: 0 0 14px;
+  padding: 6px 12px;
+}
+
+.page-message.p-message {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.btn-create.p-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 4px;
+}

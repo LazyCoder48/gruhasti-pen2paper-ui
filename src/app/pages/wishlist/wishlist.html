@@ -1,0 +1,53 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <div class="page-scroll">
+  <div class="wishlist-container">
+    <h1>Your wishlist</h1>
+
+    @if (wishlist.items().length === 0) {
+      <div class="empty-wishlist">
+        <p>Your wishlist is empty.</p>
+        <p-button label="Continue shopping" icon="pi pi-arrow-right" iconPos="right" routerLink="/products" />
+      </div>
+    } @else {
+      <p class="item-count">{{ wishlist.count() }} items</p>
+
+      <div class="wishlist-grid">
+        @for (item of wishlist.items(); track item.productId) {
+          <div class="wishlist-card">
+            <img [src]="item.image" [alt]="item.name" />
+            <div class="item-info">
+              <div class="item-name">{{ item.name }}</div>
+              <div class="item-variant">{{ item.variant }} · {{ item.category }}</div>
+              <div class="item-price">₹{{ item.price }}</div>
+              @if (item.stockCount === 0) {
+                <div class="item-stock out">Out of stock</div>
+              }
+            </div>
+            <div class="card-actions">
+              <p-button
+                label="Move to cart"
+                icon="pi pi-shopping-cart"
+                [disabled]="item.stockCount === 0"
+                styleClass="btn-move-to-cart"
+                (onClick)="moveToCart(item)"
+              />
+              <p-button
+                label="Remove"
+                icon="pi pi-trash"
+                [text]="true"
+                severity="secondary"
+                styleClass="btn-remove"
+                (onClick)="wishlist.remove(item.productId)"
+              />
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  </div>
+
+  <app-footer />
+</div>

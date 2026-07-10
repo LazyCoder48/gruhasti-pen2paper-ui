@@ -1,0 +1,138 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <div class="page-scroll">
+  <div class="plp-header">
+    <div class="breadcrumb">Home · <span>Shop all</span></div>
+    <div class="toolbar">
+      <div>
+        <h1>Shop all</h1>
+        <span class="count">{{ filtered().length }} products</span>
+      </div>
+      <p-select
+        [options]="sortOptions"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="sortKey()"
+        (onChange)="onSortChange($event.value)"
+        styleClass="sort-select"
+      >
+        <ng-template let-selected pTemplate="selectedItem">
+          <span>Sort: {{ selected.label }}</span>
+        </ng-template>
+      </p-select>
+    </div>
+  </div>
+
+  <div class="plp-body">
+    <!-- Filter sidebar -->
+    <aside class="filters">
+      <div class="filters-header">
+        <span>Filters</span>
+        <p-button label="Clear all" [text]="true" size="small" styleClass="clear-link" (onClick)="clearAll()" />
+      </div>
+
+      <div class="filter-group">
+        <div class="group-label">Category</div>
+        @for (cat of products.categories; track cat) {
+          <label class="checkbox-row">
+            <input type="checkbox" [checked]="selectedCategories().has(cat)" (change)="toggleCategory(cat)" />
+            {{ cat }}
+          </label>
+        }
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="filter-group">
+        <div class="group-label">Price</div>
+        <input type="range" min="50" max="900" [value]="maxPrice()" (input)="maxPrice.set($any($event.target).valueAsNumber); page.set(1)" />
+        <div class="range-labels"><span>₹50</span><span>up to ₹{{ maxPrice() }}</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="toggle-row">
+        <span>In stock only</span>
+        <p-toggleswitch [ngModel]="inStockOnly()" (onChange)="onInStockChange($event)" />
+      </label>
+    </aside>
+
+    <!-- Product grid -->
+    <div class="results">
+      @if (activeFilterChips().length > 0) {
+        <div class="active-chips">
+          @for (chip of activeFilterChips(); track chip.label) {
+            <p-chip [label]="chip.label" [removable]="true" styleClass="active-chip" (onRemove)="chip.clear()" />
+          }
+        </div>
+      }
+
+      <div class="product-grid">
+        @for (p of paged(); track p.id) {
+          <div class="product-card">
+            <a [routerLink]="['/products', p.id]" class="product-img-wrap">
+              <img [src]="p.image" [alt]="p.name" />
+              @if (p.originalPrice) {
+                <p-tag value="SALE" styleClass="sale-badge" [rounded]="false" />
+              }
+            </a>
+            <p-button
+              [icon]="wishlist.isWishlisted(p.id) ? 'pi pi-heart-fill' : 'pi pi-heart'"
+              [rounded]="true"
+              [outlined]="!wishlist.isWishlisted(p.id)"
+              [severity]="wishlist.isWishlisted(p.id) ? 'danger' : 'secondary'"
+              styleClass="btn-wishlist-toggle"
+              [title]="wishlist.isWishlisted(p.id) ? 'Remove from wishlist' : 'Add to wishlist'"
+              (onClick)="toggleWishlist(p.id)"
+            />
+            <div class="product-body">
+              <a [routerLink]="['/products', p.id]" class="product-name">{{ p.name }}</a>
+              <p class="product-meta">{{ p.description }}</p>
+              <div class="price-row">
+                @if (p.originalPrice) {
+                  <span class="original-price">₹{{ p.originalPrice }}</span>
+                }
+                <span class="price">₹{{ p.variants[0].price }}</span>
+              </div>
+              <div class="stock-row" [class.low]="isLowStock(p.id)">
+                <span class="dot"></span>
+                {{ isLowStock(p.id) ? 'Only ' + p.stockCount + ' left' : 'In stock' }}
+              </div>
+              @if (cartQty(p.id) > 0) {
+                <p-inputnumber
+                  [ngModel]="cartQty(p.id)"
+                  [min]="0"
+                  [showButtons]="true"
+                  buttonLayout="horizontal"
+                  incrementButtonIcon="pi pi-plus"
+                  decrementButtonIcon="pi pi-minus"
+                  inputStyleClass="qty-input"
+                  styleClass="qty-stepper"
+                  (onInput)="onQtyInput(p.id, $event)"
+                />
+              } @else {
+                <p-button label="Add to cart" styleClass="btn-add" (onClick)="addToCart(p.id)" />
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="no-results">No products match your filters.</p>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <p-paginator
+          [rows]="pageSize"
+          [totalRecords]="filtered().length"
+          [first]="(page() - 1) * pageSize"
+          (onPageChange)="onPageChange($event)"
+          styleClass="pagination"
+        />
+      }
+    </div>
+  </div>
+  </div>
+
+  <app-footer />
+</div>

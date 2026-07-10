@@ -1,0 +1,170 @@
+<div class="admin-shell">
+  <nav class="admin-nav">
+    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/admin/inventory" routerLinkActive="active">Inventory</a>
+    <a routerLink="/" class="back-link"><i class="pi pi-arrow-left"></i> Back to store</a>
+  </nav>
+
+  <div class="admin-body">
+    <div class="admin-header">
+      <h1>Product management</h1>
+      <p-button label="Add product" icon="pi pi-plus" (onClick)="openCreateForm()" />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (formOpen()) {
+      <form [formGroup]="form" (ngSubmit)="save()" class="product-form">
+        <h2>{{ editingId() ? 'Edit product' : 'New product' }}</h2>
+
+        <div class="field-row">
+          <label>
+            Name
+            <input type="text" formControlName="name" />
+          </label>
+          <label>
+            Category
+            <input type="text" formControlName="category" placeholder="Notebooks, Pens & ink..." />
+          </label>
+          <label>
+            Status
+            <p-select formControlName="status" [options]="statuses" styleClass="admin-select" />
+          </label>
+        </div>
+
+        <label>
+          Tagline
+          <input type="text" formControlName="tagline" />
+        </label>
+
+        <label>
+          Description
+          <textarea formControlName="description" rows="2"></textarea>
+        </label>
+
+        <label>
+          Long description
+          <textarea formControlName="longDescription" rows="3"></textarea>
+        </label>
+
+        <label>
+          Images (one URL per line)
+          <textarea formControlName="images" rows="2"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label>
+            Variant label
+            <input type="text" formControlName="variantLabel" placeholder="Nib, Format, Pack..." />
+          </label>
+          <label>
+            Original price (optional, for sale badge)
+            <input type="number" formControlName="originalPrice" />
+          </label>
+          <label>
+            Stock count
+            <input type="number" formControlName="stockCount" />
+          </label>
+        </div>
+
+        <h3>Variants</h3>
+        <div class="rows" formArrayName="variants">
+          @for (group of variants.controls; track $index) {
+            <div class="row" [formGroupName]="$index">
+              <input type="text" formControlName="label" placeholder="Fine, A5, Pack of 10..." />
+              <input type="number" formControlName="price" placeholder="Price" />
+              <input type="text" formControlName="sku" placeholder="SKU" />
+              <input type="number" formControlName="stock" placeholder="Stock" />
+              <label class="hamper-checkbox">
+                <input type="checkbox" formControlName="giftHamperEligible" />
+                Hamper
+              </label>
+              <p-button
+                [text]="true"
+                severity="danger"
+                icon="pi pi-times"
+                styleClass="remove-row"
+                (onClick)="removeVariant($index)"
+              />
+            </div>
+          }
+        </div>
+        <p-button
+          label="Add variant"
+          icon="pi pi-plus"
+          [text]="true"
+          styleClass="btn-add-row"
+          (onClick)="addVariant()"
+        />
+
+        <h3>Specs</h3>
+        <div class="rows" formArrayName="specs">
+          @for (group of specs.controls; track $index) {
+            <div class="row spec-row" [formGroupName]="$index">
+              <input type="text" formControlName="label" placeholder="Label" />
+              <input type="text" formControlName="value" placeholder="Value" />
+              <p-button
+                [text]="true"
+                severity="danger"
+                icon="pi pi-times"
+                styleClass="remove-row"
+                (onClick)="removeSpec($index)"
+              />
+            </div>
+          }
+        </div>
+        <p-button
+          label="Add spec"
+          icon="pi pi-plus"
+          [text]="true"
+          styleClass="btn-add-row"
+          (onClick)="addSpec()"
+        />
+
+        <div class="form-actions">
+          <p-button label="Cancel" severity="secondary" [outlined]="true" (onClick)="cancelForm()" />
+          <p-button
+            type="submit"
+            [label]="saving() ? 'Saving…' : 'Save product'"
+            [loading]="saving()"
+            [disabled]="saving()"
+          />
+        </div>
+      </form>
+    }
+
+    @if (loading()) {
+      <p class="hint">Loading products…</p>
+    } @else {
+      <p-table [value]="products()" styleClass="product-table" [tableStyle]="{ 'min-width': '100%' }">
+        <ng-template #header>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-product>
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ priceRange(product) }}</td>
+            <td>{{ product.stockCount }}</td>
+            <td><p-tag [value]="product.status" [severity]="statusSeverity(product.status)" /></td>
+            <td class="actions">
+              <p-button label="Edit" [text]="true" (onClick)="openEditForm(product)" />
+              <p-button label="Delete" [text]="true" severity="danger" (onClick)="deleteProduct(product)" />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </div>
+</div>

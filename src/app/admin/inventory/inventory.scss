@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.admin-shell {
+  min-height: 100vh;
+  background: #EFEDE4;
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 34px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E1DFD4;
+
+  a {
+    font: 600 13px 'Hanken Grotesk';
+    color: #55556A;
+    text-decoration: none;
+
+    &.active {
+      color: #37417F;
+      font-weight: 800;
+    }
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: #9A9AAA;
+  }
+}
+
+.admin-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26px 34px 60px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: #26262E;
+  margin: 0;
+}
+
+.subtitle {
+  font: 500 12.5px 'Hanken Grotesk';
+  color: #9A9AAA;
+  margin: 0;
+}
+
+.error {
+  color: #B3261E;
+  font: 600 12.5px 'Hanken Grotesk';
+  margin-bottom: 14px;
+}
+
+.hint {
+  color: #55556A;
+}
+
+:host ::ng-deep .inventory-table {
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .p-datatable-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    font: 500 13px 'Hanken Grotesk';
+    color: #26262E;
+    border-bottom: 1px solid #EDEBE2;
+  }
+
+  th {
+    font: 700 12px 'Hanken Grotesk';
+    color: #9A9AAA;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: #FFFFFF !important;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr.low {
+    background: #FBEDED !important;
+  }
+}
+
+:host ::ng-deep .stock-badge.p-tag {
+  font: 700 12px 'Hanken Grotesk';
+}
+
+.adjust-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  input {
+    width: 70px;
+    padding: 7px 9px;
+    border: 1px solid #D2D4E2;
+    border-radius: 8px;
+    background: #FFFFFF;
+    font: 600 12.5px 'Hanken Grotesk';
+    color: #26262E;
+    outline: none;
+
+    &:focus {
+      border-color: #37417F;
+    }
+  }
+}

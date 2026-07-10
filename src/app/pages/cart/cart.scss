@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.page-scroll {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 26px 34px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: #26262E;
+  margin: 0;
+}
+
+.item-count {
+  font: 500 13px 'Hanken Grotesk';
+  color: #7A7A86;
+  margin: 6px 0 22px;
+}
+
+.empty-cart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  text-align: center;
+
+  p {
+    color: #55556A;
+    margin-bottom: 16px;
+  }
+}
+
+.cart-body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.line-items {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.line-item-wrapper {
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 12px;
+}
+
+.line-item {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  img {
+    width: 88px;
+    height: 88px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-name {
+    font: 700 15.5px 'Hanken Grotesk';
+    color: #26262E;
+  }
+
+  .item-variant {
+    font: 500 12px 'Hanken Grotesk';
+    color: #9A9AAA;
+    margin: 4px 0 6px;
+  }
+
+  .hamper-summary {
+    color: #37417F;
+  }
+
+  .item-price {
+    width: 70px;
+    text-align: right;
+    font: 800 17px 'Hanken Grotesk';
+    color: #26262E;
+  }
+}
+
+:host ::ng-deep .btn-remove-x.p-button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  flex-shrink: 0;
+  color: #9A9AAA;
+
+  .p-button-icon {
+    font-size: 13px;
+  }
+
+  &:hover {
+    background: rgba(194, 94, 58, 0.1);
+    color: #C25E3A;
+  }
+}
+
+.hamper-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-top: 12px;
+}
+
+.chevron-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #37417F;
+  font-size: 10.5px;
+  padding: 0 12px;
+  cursor: pointer;
+
+  i {
+    transition: transform 0.15s;
+  }
+
+  &.open i {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    background: rgba(55, 65, 127, 0.08);
+  }
+}
+
+.hamper-breakdown {
+  border-top: 1px solid #EDEBE2;
+  padding: 12px 16px 14px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hamper-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hamper-breakdown-name {
+  font: 500 13px 'Hanken Grotesk';
+  color: #55556A;
+}
+
+.hamper-breakdown-cost {
+  font: 700 13px 'Hanken Grotesk';
+  color: #26262E;
+}
+
+.hamper-breakdown-subtotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed #E1DFD4;
+  font: 800 13px 'Hanken Grotesk';
+  color: #26262E;
+}
+
+.order-summary {
+  width: 340px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 12px;
+  padding: 22px;
+
+  h2 {
+    font: 800 15px 'Hanken Grotesk';
+    color: #26262E;
+    margin: 0 0 16px;
+  }
+}
+
+.coupon-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+
+  input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #D2D4E2;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font: 500 13px 'Hanken Grotesk';
+    outline: none;
+    color: #55556A;
+
+    &::placeholder {
+      color: #9A9AAA;
+    }
+  }
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font: 500 13.5px 'Hanken Grotesk';
+  color: #55556A;
+  margin-bottom: 10px;
+
+  .free {
+    color: #5C8A3C;
+    font-weight: 700;
+  }
+
+  &.total {
+    font: 800 16px 'Hanken Grotesk';
+    color: #26262E;
+
+    span:last-child {
+      font-size: 24px;
+    }
+  }
+}
+
+.divider {
+  height: 1px;
+  background: #EDEBE2;
+  margin: 12px 0 16px;
+}
+
+@media (max-width: 900px) {
+  .cart-body {
+    flex-direction: column;
+  }
+
+  .order-summary {
+    width: 100%;
+  }
+
+  .line-item {
+    flex-wrap: wrap;
+  }
+}

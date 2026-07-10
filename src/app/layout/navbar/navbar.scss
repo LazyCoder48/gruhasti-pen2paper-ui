@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap");
+
+:host {
+  display     : block;
+  position    : sticky;
+  top         : 0;
+  z-index     : 100;
+  font-family : "Hanken Grotesk", sans-serif;
+}
+
+.announcement-bar {
+  background : #26262e;
+  color      : #d8daea;
+  text-align : center;
+  font       : 600 12.5px "Hanken Grotesk";
+  padding    : 9px 16px;
+}
+
+.header {
+  background    : #fff;
+  border-bottom : 1px solid #e8e6dc;
+}
+
+.header-inner {
+  max-width   : 1280px;
+  margin      : 0 auto;
+  padding     : 14px 34px;
+  display     : flex;
+  align-items : center;
+  gap         : 26px;
+}
+
+.brand {
+  display         : flex;
+  align-items     : center;
+  gap             : 10px;
+  text-decoration : none;
+  flex-shrink     : 0;
+
+  .logo-tile {
+    width           : 36px;
+    height          : 36px;
+    border-radius   : 10px;
+    background      : linear-gradient(150deg, #6e77b4, #37417f);
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    font-family     : "Cormorant Garamond", serif;
+    font-weight     : 700;
+    font-size       : 18px;
+    color           : #f2f2fa;
+  }
+
+  .brand-name {
+    font-family : "Cormorant Garamond", serif;
+    font-weight : 600;
+    font-size   : 22px;
+    color       : #26262e;
+  }
+}
+
+.search-bar {
+  flex          : 1;
+  max-width     : 520px;
+  display       : flex;
+  align-items   : center;
+  gap           : 8px;
+  background    : #f4f3ee;
+  border        : 1px solid #e1dfd4;
+  border-radius : 12px;
+  padding       : 10px 15px;
+
+  i {
+    color     : #8a8aa0;
+    font-size : 14px;
+  }
+
+  input {
+    flex       : 1;
+    border     : none;
+    background : transparent;
+    outline    : none;
+    font       : 400 14px "Hanken Grotesk";
+    color      : #26262e;
+
+    &::placeholder {
+      color : #9a9aaa;
+    }
+  }
+}
+
+.header-actions {
+  display     : flex;
+  align-items : center;
+  gap         : 20px;
+  flex-shrink : 0;
+  margin-left : auto;
+}
+
+.icon-btn {
+  position        : relative;
+  display         : flex;
+  align-items     : center;
+  gap             : 6px;
+  text-decoration : none;
+  color           : #3a3a48;
+  font            : 600 13px "Hanken Grotesk";
+
+  i {
+    font-size : 17px;
+  }
+
+  .icon-label {
+    display : none;
+  }
+
+  &:hover {
+    color : #37417f;
+  }
+}
+
+.category-nav {
+  max-width  : 1280px;
+  margin     : 0 auto;
+  padding    : 0 34px;
+  display    : flex;
+  align-items: center;
+  gap        : 26px;
+  //overflow-x: auto;
+  border-top : 1px solid #f0efe8;
+
+  a {
+    text-decoration : none;
+    color           : #55556a;
+    font            : 600 13.5px "Hanken Grotesk";
+    white-space     : nowrap;
+    padding         : 10px 0;
+    margin-bottom   : -1px;
+    border-bottom   : 2px solid transparent;
+
+    &.active {
+      color        : #37417f;
+      border-color : #37417f;
+    }
+
+    &.highlight-link {
+      color : #c25e3a;
+    }
+
+    &:hover {
+      color : #37417f;
+    }
+  }
+}
+
+.dropdown-trigger {
+  display       : flex;
+  align-items   : center;
+  gap           : 5px;
+  background    : none;
+  border        : none;
+  color         : #55556a;
+  font          : 600 13.5px "Hanken Grotesk";
+  white-space   : nowrap;
+  padding       : 10px 0;
+  margin-bottom : -1px;
+  border-bottom : 2px solid transparent;
+  cursor        : pointer;
+
+  i {
+    font-size : 9px;
+  }
+
+  &:hover {
+    color : #37417f;
+  }
+}
+
+@media (max-width : 860px) {
+  .header-inner {
+    flex-wrap : wrap;
+    padding   : 12px 16px;
+  }
+
+  .search-bar {
+    order     : 3;
+    max-width : 100%;
+    width     : 100%;
+  }
+
+  .icon-label {
+    display : none;
+  }
+
+  .category-nav {
+    padding : 0 16px 10px;
+  }
+}

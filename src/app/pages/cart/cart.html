@@ -1,0 +1,122 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <div class="page-scroll">
+  <div class="cart-container">
+    <h1>Your cart</h1>
+
+    @if (cart.items().length === 0) {
+      <div class="empty-cart">
+        <p>Your cart is empty.</p>
+        <p-button label="Continue shopping" routerLink="/products" />
+      </div>
+    } @else {
+      <p class="item-count">{{ cart.count() }} items</p>
+
+      <div class="cart-body">
+        <div class="line-items">
+          @for (item of cart.items(); track item.id) {
+            <div class="line-item-wrapper">
+              @if (item.hamperItems.length > 0) {
+                <div class="hamper-top-row">
+                  <p-tag value="#GIFT_HAMPER" styleClass="hamper-tag" [rounded]="false" />
+                  <button
+                    type="button"
+                    class="chevron-toggle"
+                    [class.open]="isExpanded(item)"
+                    (click)="toggleExpanded(item)"
+                    [attr.aria-expanded]="isExpanded(item)"
+                    aria-label="Toggle hamper contents"
+                  >
+                    <i class="pi pi-chevron-down"></i>
+                  </button>
+                </div>
+              }
+              <div class="line-item">
+                <img [src]="item.image" [alt]="item.name" />
+                <div class="item-info">
+                  <div class="item-name">{{ item.name }}</div>
+                  @if (item.hamperItems.length > 0) {
+                    <div class="item-variant hamper-summary">
+                      {{ item.hamperItems.length }} items: {{ hamperSummary(item) }}
+                    </div>
+                  } @else {
+                    <div class="item-variant">{{ item.variant }} · {{ item.category }}</div>
+                  }
+                  <p-button label="Remove" [text]="true" severity="secondary" size="small" styleClass="remove-link" (onClick)="cart.remove(item.id)" />
+                </div>
+                <p-inputnumber
+                  [ngModel]="item.qty"
+                  [min]="0"
+                  [showButtons]="true"
+                  buttonLayout="horizontal"
+                  incrementButtonIcon="pi pi-plus"
+                  decrementButtonIcon="pi pi-minus"
+                  inputStyleClass="qty-input"
+                  styleClass="qty-stepper"
+                  (onInput)="onQtyInput(item, $event)"
+                />
+                <div class="item-price">₹{{ item.price * item.qty }}</div>
+                <p-button
+                  icon="pi pi-times"
+                  [text]="true"
+                  [rounded]="true"
+                  severity="secondary"
+                  styleClass="btn-remove-x"
+                  ariaLabel="Remove item"
+                  (onClick)="cart.remove(item.id)"
+                />
+              </div>
+
+              @if (item.hamperItems.length > 0 && isExpanded(item)) {
+                <div class="hamper-breakdown">
+                  @for (hi of item.hamperItems; track hi.productId + hi.variant) {
+                    <div class="hamper-breakdown-row">
+                      <span class="hamper-breakdown-name">{{ hi.name }} ({{ hi.variant }})</span>
+                      <span class="hamper-breakdown-cost">₹{{ hi.price }}</span>
+                    </div>
+                  }
+                  <div class="hamper-breakdown-subtotal">
+                    <span>Subtotal</span>
+                    <span>₹{{ item.price * item.qty }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="order-summary">
+          <h2>Order summary</h2>
+
+          <div class="coupon-row">
+            <input type="text" placeholder="Promo code" />
+            <p-button label="Apply" severity="secondary" size="small" />
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal ({{ cart.count() }} items)</span>
+            <span>₹{{ cart.subtotal() }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span class="free">Free</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>₹{{ cart.subtotal() }}</span>
+          </div>
+
+          <p-button label="Checkout" icon="pi pi-arrow-right" iconPos="right" routerLink="/checkout" styleClass="btn-checkout" />
+          <p-button label="Continue shopping" [link]="true" routerLink="/products" styleClass="continue-link" />
+        </div>
+      </div>
+    }
+  </div>
+  </div>
+
+  <app-footer />
+</div>

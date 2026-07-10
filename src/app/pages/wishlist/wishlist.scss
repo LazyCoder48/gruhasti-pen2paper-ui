@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.wishlist-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 26px 34px 40px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: #26262E;
+  margin: 0;
+}
+
+.item-count {
+  font: 500 13px 'Hanken Grotesk';
+  color: #7A7A86;
+  margin: 6px 0 22px;
+}
+
+.empty-wishlist {
+  padding: 60px 0;
+  text-align: center;
+
+  p {
+    color: #55556A;
+    margin-bottom: 16px;
+  }
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.wishlist-card {
+  background: #FFFFFF;
+  border: 1px solid #E1DFD4;
+  border-radius: 12px;
+  padding: 16px;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .item-name {
+    font: 700 15px 'Hanken Grotesk';
+    color: #26262E;
+  }
+
+  .item-variant {
+    font: 500 12px 'Hanken Grotesk';
+    color: #9A9AAA;
+    margin: 4px 0 6px;
+  }
+
+  .item-price {
+    font: 800 16px 'Hanken Grotesk';
+    color: #26262E;
+  }
+
+  .item-stock.out {
+    font: 700 11px 'Hanken Grotesk';
+    color: #B3261E;
+    margin-top: 4px;
+  }
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+:host ::ng-deep .btn-move-to-cart.p-button {
+  width: 100%;
+}
+
+:host ::ng-deep .btn-remove.p-button {
+  width: 100%;
+  justify-content: center;
+}
