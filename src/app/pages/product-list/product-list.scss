@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .plp-header {
@@ -13,11 +11,11 @@
 }
 
 .breadcrumb {
-  font: 500 12.5px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
 
   span {
-    color: #26262E;
+    color: var(--p2p-text);
   }
 }
 
@@ -30,29 +28,29 @@
   margin-top: 10px;
 
   h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--p2p-font-display);
     font-weight: 600;
     font-size: 32px;
-    color: #26262E;
+    color: var(--p2p-text);
     margin: 0;
   }
 
   .count {
-    font: 500 13px 'Hanken Grotesk';
-    color: #7A7A86;
+    font: 500 13px var(--p2p-font-body);
+    color: var(--p2p-text-faint);
     margin-left: 10px;
   }
 }
 
 :host ::ng-deep .sort-select {
-  border: 1px solid #E1DFD4;
-  background: #FFFFFF !important;
+  border: 1px solid var(--p2p-border);
+  background: var(--p2p-surface) !important;
   border-radius: 10px;
 
   .p-select-label {
     padding: 10px 14px;
-    font: 600 13px 'Hanken Grotesk';
-    color: #55556A;
+    font: 600 13px var(--p2p-font-body);
+    color: var(--p2p-text-body);
   }
 }
 
@@ -69,8 +67,8 @@
 .filters {
   width: 240px;
   flex-shrink: 0;
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 14px;
   padding: 18px;
 }
@@ -79,8 +77,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 800 13px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 13px var(--p2p-font-body);
+  color: var(--p2p-text);
   margin-bottom: 14px;
 }
 
@@ -88,15 +86,15 @@
   padding: 0;
 
   .p-button-label {
-    font: 600 12px 'Hanken Grotesk';
+    font: 600 12px var(--p2p-font-body);
   }
 }
 
 .group-label {
-  font: 700 11px 'Hanken Grotesk';
+  font: 700 11px var(--p2p-font-body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9A9AAA;
+  color: var(--p2p-text-muted);
   margin-bottom: 10px;
 }
 
@@ -104,35 +102,35 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 500 13px 'Hanken Grotesk';
-  color: #3A3A48;
+  font: 500 13px var(--p2p-font-body);
+  color: var(--p2p-text);
   margin-bottom: 9px;
   cursor: pointer;
 
   input {
     width: 17px;
     height: 17px;
-    accent-color: #37417F;
+    accent-color: var(--p2p-primary);
     cursor: pointer;
   }
 }
 
 .divider {
   height: 1px;
-  background: #EDEBE2;
+  background: var(--p2p-surface-hover);
   margin: 16px 0;
 }
 
 input[type='range'] {
   width: 100%;
-  accent-color: #37417F;
+  accent-color: var(--p2p-primary);
 }
 
 .range-labels {
   display: flex;
   justify-content: space-between;
-  font: 600 12px 'Hanken Grotesk';
-  color: #55556A;
+  font: 600 12px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin-top: 6px;
 }
 
@@ -140,8 +138,8 @@ input[type='range'] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 600 13px 'Hanken Grotesk';
-  color: #3A3A48;
+  font: 600 13px var(--p2p-font-body);
+  color: var(--p2p-text);
   cursor: pointer;
 }
 
@@ -158,16 +156,16 @@ input[type='range'] {
 }
 
 :host ::ng-deep .active-chip.p-chip {
-  background: #E2E4F2 !important;
+  background: var(--p2p-primary-tint) !important;
   border-radius: 8px;
 
   .p-chip-label {
-    color: #37417F;
-    font: 600 12px 'Hanken Grotesk';
+    color: var(--p2p-primary);
+    font: 600 12px var(--p2p-font-body);
   }
 
   .p-chip-remove-icon {
-    color: #37417F;
+    color: var(--p2p-primary);
   }
 }
 
@@ -180,14 +178,14 @@ input[type='range'] {
 .no-results {
   grid-column: 1 / -1;
   text-align: center;
-  color: #7A7A86;
+  color: var(--p2p-text-faint);
   padding: 40px 0;
 }
 
 .product-card {
   position: relative;
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   overflow: hidden;
   display: flex;
@@ -212,14 +210,14 @@ input[type='range'] {
   }
 
   .product-name {
-    font: 700 14.5px 'Hanken Grotesk';
-    color: #26262E;
+    font: 700 14.5px var(--p2p-font-body);
+    color: var(--p2p-text);
     text-decoration: none;
   }
 
   .product-meta {
-    font: 500 11.5px 'Hanken Grotesk';
-    color: #9A9AAA;
+    font: 500 11.5px var(--p2p-font-body);
+    color: var(--p2p-text-muted);
     margin: 0;
   }
 
@@ -229,13 +227,13 @@ input[type='range'] {
     gap: 6px;
 
     .price {
-      font: 800 18px 'Hanken Grotesk';
-      color: #26262E;
+      font: 800 18px var(--p2p-font-body);
+      color: var(--p2p-text);
     }
 
     .original-price {
-      font: 500 11px 'Hanken Grotesk';
-      color: #B0B0BE;
+      font: 500 11px var(--p2p-font-body);
+      color: var(--p2p-text-faint);
       text-decoration: line-through;
     }
   }
@@ -244,21 +242,21 @@ input[type='range'] {
     display: flex;
     align-items: center;
     gap: 6px;
-    font: 600 11px 'Hanken Grotesk';
-    color: #5C8A3C;
+    font: 600 11px var(--p2p-font-body);
+    color: var(--p2p-success);
 
     .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #5C8A3C;
+      background: var(--p2p-success-dot);
     }
 
     &.low {
-      color: #B07A1E;
+      color: var(--p2p-warning);
 
       .dot {
-        background: #C98A2A;
+        background: var(--p2p-warning-dot);
       }
     }
   }
@@ -271,7 +269,7 @@ input[type='range'] {
   width: 28px;
   height: 28px;
   padding: 0;
-  background: #FFFFFF;
+  background: var(--p2p-surface);
 
   .p-button-icon {
     font-size: 13px;
@@ -282,9 +280,9 @@ input[type='range'] {
   position: absolute;
   top: 9px;
   left: 9px;
-  background: #C25E3A !important;
-  color: #fff !important;
-  font: 700 10px 'Hanken Grotesk';
+  background: var(--p2p-accent) !important;
+  color: var(--p2p-inverse-text) !important;
+  font: 700 10px var(--p2p-font-body);
   padding: 3px 7px;
   border-radius: 5px;
 }
@@ -295,7 +293,7 @@ input[type='range'] {
   border-radius: 999px;
 
   .p-button-label {
-    font: 700 12.5px 'Hanken Grotesk';
+    font: 700 12.5px var(--p2p-font-body);
   }
 }
 
@@ -303,7 +301,7 @@ input[type='range'] {
   margin-top: 4px;
   width: 100%;
   border-radius: 10px;
-  background: #E2E4F2;
+  background: var(--p2p-primary-tint);
 }
 
 :host ::ng-deep .pagination.p-paginator {

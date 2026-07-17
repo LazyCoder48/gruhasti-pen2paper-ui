@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .page-scroll {
@@ -22,16 +20,16 @@
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--p2p-font-display);
   font-weight: 600;
   font-size: 30px;
-  color: #26262E;
+  color: var(--p2p-text);
   margin: 0;
 }
 
 .item-count {
-  font: 500 13px 'Hanken Grotesk';
-  color: #7A7A86;
+  font: 500 13px var(--p2p-font-body);
+  color: var(--p2p-text-faint);
   margin: 6px 0 22px;
 }
 
@@ -45,7 +43,7 @@ h1 {
   text-align: center;
 
   p {
-    color: #55556A;
+    color: var(--p2p-text-body);
     margin-bottom: 16px;
   }
 }
@@ -66,8 +64,8 @@ h1 {
 }
 
 .line-item-wrapper {
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
 }
 
@@ -91,25 +89,25 @@ h1 {
   }
 
   .item-name {
-    font: 700 15.5px 'Hanken Grotesk';
-    color: #26262E;
+    font: 700 15.5px var(--p2p-font-body);
+    color: var(--p2p-text);
   }
 
   .item-variant {
-    font: 500 12px 'Hanken Grotesk';
-    color: #9A9AAA;
+    font: 500 12px var(--p2p-font-body);
+    color: var(--p2p-text-muted);
     margin: 4px 0 6px;
   }
 
   .hamper-summary {
-    color: #37417F;
+    color: var(--p2p-primary);
   }
 
   .item-price {
     width: 70px;
     text-align: right;
-    font: 800 17px 'Hanken Grotesk';
-    color: #26262E;
+    font: 800 17px var(--p2p-font-body);
+    color: var(--p2p-text);
   }
 }
 
@@ -118,15 +116,15 @@ h1 {
   height: 30px;
   padding: 0;
   flex-shrink: 0;
-  color: #9A9AAA;
+  color: var(--p2p-text-muted);
 
   .p-button-icon {
     font-size: 13px;
   }
 
   &:hover {
-    background: rgba(194, 94, 58, 0.1);
-    color: #C25E3A;
+    background: rgba(var(--p2p-accent-rgb), 0.1);
+    color: var(--p2p-accent);
   }
 }
 
@@ -146,7 +144,7 @@ h1 {
   height: 24px;
   border: none;
   background: transparent;
-  color: #37417F;
+  color: var(--p2p-primary);
   font-size: 10.5px;
   padding: 0 12px;
   cursor: pointer;
@@ -160,12 +158,12 @@ h1 {
   }
 
   &:hover {
-    background: rgba(55, 65, 127, 0.08);
+    background: rgba(var(--p2p-primary-rgb), 0.08);
   }
 }
 
 .hamper-breakdown {
-  border-top: 1px solid #EDEBE2;
+  border-top: 1px solid var(--p2p-surface-hover);
   padding: 12px 16px 14px 120px;
   display: flex;
   flex-direction: column;
@@ -180,13 +178,13 @@ h1 {
 }
 
 .hamper-breakdown-name {
-  font: 500 13px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 13px var(--p2p-font-body);
+  color: var(--p2p-text-body);
 }
 
 .hamper-breakdown-cost {
-  font: 700 13px 'Hanken Grotesk';
-  color: #26262E;
+  font: 700 13px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .hamper-breakdown-subtotal {
@@ -196,22 +194,22 @@ h1 {
   gap: 12px;
   margin-top: 4px;
   padding-top: 10px;
-  border-top: 1px dashed #E1DFD4;
-  font: 800 13px 'Hanken Grotesk';
-  color: #26262E;
+  border-top: 1px dashed var(--p2p-border);
+  font: 800 13px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .order-summary {
   width: 340px;
   flex-shrink: 0;
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   padding: 22px;
 
   h2 {
-    font: 800 15px 'Hanken Grotesk';
-    color: #26262E;
+    font: 800 15px var(--p2p-font-body);
+    color: var(--p2p-text);
     margin: 0 0 16px;
   }
 }
@@ -224,15 +222,15 @@ h1 {
   input {
     flex: 1;
     padding: 10px 12px;
-    border: 1px solid #D2D4E2;
+    border: 1px solid var(--p2p-primary-tint-border);
     border-radius: 10px;
-    background: #FFFFFF;
-    font: 500 13px 'Hanken Grotesk';
+    background: var(--p2p-surface);
+    font: 500 13px var(--p2p-font-body);
     outline: none;
-    color: #55556A;
+    color: var(--p2p-text-body);
 
     &::placeholder {
-      color: #9A9AAA;
+      color: var(--p2p-text-muted);
     }
   }
 }
@@ -240,18 +238,18 @@ h1 {
 .summary-row {
   display: flex;
   justify-content: space-between;
-  font: 500 13.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 13.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin-bottom: 10px;
 
   .free {
-    color: #5C8A3C;
+    color: var(--p2p-success);
     font-weight: 700;
   }
 
   &.total {
-    font: 800 16px 'Hanken Grotesk';
-    color: #26262E;
+    font: 800 16px var(--p2p-font-body);
+    color: var(--p2p-text);
 
     span:last-child {
       font-size: 24px;
@@ -261,7 +259,7 @@ h1 {
 
 .divider {
   height: 1px;
-  background: #EDEBE2;
+  background: var(--p2p-surface-hover);
   margin: 12px 0 16px;
 }
 

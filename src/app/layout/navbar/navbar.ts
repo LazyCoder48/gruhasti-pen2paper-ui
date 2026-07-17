@@ -10,6 +10,7 @@ import { AuthService } from '../../core/auth';
 import { CartService } from '../../core/cart';
 import { GiftHamperService } from '../../core/gift-hamper';
 import { WishlistService } from '../../core/wishlist';
+import { ThemeService } from '../../core/theme';
 
 @Component({
   selector: 'app-navbar',
@@ -43,6 +44,7 @@ export class Navbar {
     readonly cart: CartService,
     readonly giftHamper: GiftHamperService,
     readonly wishlist: WishlistService,
+    readonly theme: ThemeService,
     private router: Router
   ) {}
 

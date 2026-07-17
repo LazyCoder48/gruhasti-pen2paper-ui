@@ -1,13 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .admin-shell {
   min-height: 100vh;
-  background: #EFEDE4;
+  background: var(--p2p-bg);
 }
 
 .admin-nav {
@@ -15,16 +13,16 @@
   align-items: center;
   gap: 22px;
   padding: 16px 34px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border-bottom: 1px solid var(--p2p-border);
 
   a {
-    font: 600 13px 'Hanken Grotesk';
-    color: #55556A;
+    font: 600 13px var(--p2p-font-body);
+    color: var(--p2p-text-body);
     text-decoration: none;
 
     &.active {
-      color: #37417F;
+      color: var(--p2p-primary);
       font-weight: 800;
     }
   }
@@ -34,7 +32,7 @@
     align-items: center;
     gap: 5px;
     margin-left: auto;
-    color: #9A9AAA;
+    color: var(--p2p-text-muted);
   }
 }
 
@@ -45,21 +43,21 @@
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--p2p-font-display);
   font-weight: 600;
   font-size: 28px;
-  color: #26262E;
+  color: var(--p2p-text);
   margin: 0 0 20px;
 }
 
 h2 {
-  font: 800 15px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 15px var(--p2p-font-body);
+  color: var(--p2p-text);
   margin: 0 0 14px;
 }
 
 .hint {
-  color: #55556A;
+  color: var(--p2p-text-body);
 }
 
 .stat-grid {
@@ -70,8 +68,8 @@ h2 {
 }
 
 :host ::ng-deep .stat-tile {
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   box-shadow: none;
 
@@ -84,19 +82,19 @@ h2 {
   }
 
   &.warn {
-    border-color: #E3A9A9;
-    background: #FBEDED;
+    border-color: var(--p2p-danger);
+    background: var(--p2p-danger-tint);
   }
 }
 
 .stat-value {
-  font: 800 26px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 26px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .stat-label {
-  font: 600 12px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 600 12px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin-top: 4px;
 }
 
@@ -108,8 +106,8 @@ h2 {
 }
 
 .panel {
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   padding: 18px;
 }
@@ -123,10 +121,10 @@ h2 {
 .status-row {
   display: flex;
   justify-content: space-between;
-  font: 600 12.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 600 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   padding: 6px 0;
-  border-bottom: 1px solid #EDEBE2;
+  border-bottom: 1px solid var(--p2p-surface-hover);
 
   &:last-child {
     border-bottom: none;
@@ -135,7 +133,7 @@ h2 {
 
 .status-count {
   font-weight: 800;
-  color: #26262E;
+  color: var(--p2p-text);
 }
 
 .recent-row {
@@ -144,7 +142,7 @@ h2 {
   align-items: center;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px solid #EDEBE2;
+  border-bottom: 1px solid var(--p2p-surface-hover);
 
   &:last-child {
     border-bottom: none;
@@ -152,27 +150,27 @@ h2 {
 }
 
 .recent-id {
-  font: 700 12.5px 'Hanken Grotesk';
-  color: #26262E;
+  font: 700 12.5px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .recent-date {
-  font: 500 11px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 11px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin-top: 2px;
 }
 
 .status-badge {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #E2E4F2;
-  color: #37417F;
-  font: 700 10.5px 'Hanken Grotesk';
+  background: var(--p2p-primary-tint);
+  color: var(--p2p-primary);
+  font: 700 10.5px var(--p2p-font-body);
 }
 
 .recent-total {
-  font: 800 13.5px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 13.5px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 @media (max-width: 900px) {

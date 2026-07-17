@@ -1,13 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .admin-shell {
   min-height: 100vh;
-  background: #EFEDE4;
+  background: var(--p2p-bg);
 }
 
 .admin-nav {
@@ -15,16 +13,16 @@
   align-items: center;
   gap: 22px;
   padding: 16px 34px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border-bottom: 1px solid var(--p2p-border);
 
   a {
-    font: 600 13px 'Hanken Grotesk';
-    color: #55556A;
+    font: 600 13px var(--p2p-font-body);
+    color: var(--p2p-text-body);
     text-decoration: none;
 
     &.active {
-      color: #37417F;
+      color: var(--p2p-primary);
       font-weight: 800;
     }
   }
@@ -34,7 +32,7 @@
     align-items: center;
     gap: 5px;
     margin-left: auto;
-    color: #9A9AAA;
+    color: var(--p2p-text-muted);
   }
 }
 
@@ -52,10 +50,10 @@
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--p2p-font-display);
   font-weight: 600;
   font-size: 28px;
-  color: #26262E;
+  color: var(--p2p-text);
   margin: 0;
 }
 
@@ -64,19 +62,19 @@ h1 {
 
   .p-select-label {
     padding: 9px 14px;
-    font: 600 12.5px 'Hanken Grotesk';
-    color: #26262E;
+    font: 600 12.5px var(--p2p-font-body);
+    color: var(--p2p-text);
   }
 }
 
 .error {
-  color: #B3261E;
-  font: 600 12.5px 'Hanken Grotesk';
+  color: var(--p2p-danger);
+  font: 600 12.5px var(--p2p-font-body);
   margin-bottom: 14px;
 }
 
 .hint {
-  color: #55556A;
+  color: var(--p2p-text-body);
 }
 
 .order-list {
@@ -86,8 +84,8 @@ h1 {
 }
 
 .order-card {
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -106,32 +104,32 @@ h1 {
 }
 
 .order-id {
-  font: 800 13.5px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 13.5px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .order-date {
-  font: 500 11.5px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 11.5px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin-top: 2px;
 }
 
 .order-user,
 .order-items-count {
-  font: 500 12.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
 }
 
 .order-total {
-  font: 800 15px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 15px var(--p2p-font-body);
+  color: var(--p2p-text);
   text-align: right;
 }
 
 .order-detail {
-  border-top: 1px solid #EDEBE2;
+  border-top: 1px solid var(--p2p-surface-hover);
   padding: 16px 18px;
-  background: #FAF9F5;
+  background: var(--p2p-surface-sunken);
 }
 
 .detail-items {
@@ -141,24 +139,24 @@ h1 {
 .detail-item {
   display: flex;
   justify-content: space-between;
-  font: 500 12.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin-bottom: 6px;
 }
 
 .detail-address {
-  font: 500 12.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin-bottom: 8px;
 
   strong {
-    color: #26262E;
+    color: var(--p2p-text);
   }
 }
 
 .detail-payment {
-  font: 600 12px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 600 12px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin-bottom: 14px;
 }
 
@@ -169,8 +167,8 @@ h1 {
   gap: 8px;
 
   span {
-    font: 700 12px 'Hanken Grotesk';
-    color: #55556A;
+    font: 700 12px var(--p2p-font-body);
+    color: var(--p2p-text-body);
     margin-right: 4px;
   }
 }
@@ -178,10 +176,10 @@ h1 {
 :host ::ng-deep .status-btn.p-button {
   border-radius: 999px;
   font-weight: 700;
-  background: #F2F2FA !important;
+  background: var(--p2p-primary-tint) !important;
 
   &:hover:not(:disabled) {
-    background: #E2E4F2 !important;
+    background: var(--p2p-primary-tint) !important;
   }
 
   &:disabled {
@@ -190,8 +188,8 @@ h1 {
 }
 
 .terminal-hint {
-  font: 500 12px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 12px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin: 0;
 }
 

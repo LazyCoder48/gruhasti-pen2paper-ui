@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .orders-container {
@@ -13,15 +11,15 @@
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--p2p-font-display);
   font-weight: 600;
   font-size: 30px;
-  color: #26262E;
+  color: var(--p2p-text);
   margin: 0 0 22px;
 }
 
 .hint {
-  color: #55556A;
+  color: var(--p2p-text-body);
 }
 
 .empty-orders {
@@ -29,7 +27,7 @@ h1 {
   text-align: center;
 
   p {
-    color: #55556A;
+    color: var(--p2p-text-body);
     margin-bottom: 16px;
   }
 }
@@ -41,8 +39,8 @@ h1 {
 }
 
 .order-card {
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   padding: 20px;
 }
@@ -55,19 +53,19 @@ h1 {
 }
 
 .order-id {
-  font: 800 14px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 14px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .order-date {
-  font: 500 12px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 12px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin-top: 2px;
 }
 
 .order-items {
-  border-top: 1px solid #EDEBE2;
-  border-bottom: 1px solid #EDEBE2;
+  border-top: 1px solid var(--p2p-surface-hover);
+  border-bottom: 1px solid var(--p2p-surface-hover);
   padding: 12px 0;
   margin-bottom: 12px;
 }
@@ -75,8 +73,8 @@ h1 {
 .order-item {
   display: flex;
   justify-content: space-between;
-  font: 500 13px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 13px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin-bottom: 6px;
 
   &:last-child {
@@ -88,11 +86,11 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 600 12.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 600 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
 }
 
 .order-total {
-  font: 800 16px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 16px var(--p2p-font-body);
+  color: var(--p2p-text);
 }

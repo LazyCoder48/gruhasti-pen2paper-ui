@@ -1,24 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap");
-
 :host {
   display     : block;
   position    : sticky;
   top         : 0;
   z-index     : 100;
-  font-family : "Hanken Grotesk", sans-serif;
+  font-family : var(--p2p-font-body);
 }
 
 .announcement-bar {
-  background : #26262e;
-  color      : #d8daea;
+  background : var(--p2p-inverse-bg);
+  color      : var(--p2p-inverse-text);
   text-align : center;
-  font       : 600 12.5px "Hanken Grotesk";
+  font       : 600 12.5px var(--p2p-font-body);
   padding    : 9px 16px;
 }
 
 .header {
-  background    : #fff;
-  border-bottom : 1px solid #e8e6dc;
+  background    : var(--p2p-surface);
+  border-bottom : 1px solid var(--p2p-border-soft);
 }
 
 .header-inner {
@@ -41,21 +39,21 @@
     width           : 36px;
     height          : 36px;
     border-radius   : 10px;
-    background      : linear-gradient(150deg, #6e77b4, #37417f);
+    background      : var(--p2p-brand-gradient);
     display         : flex;
     align-items     : center;
     justify-content : center;
-    font-family     : "Cormorant Garamond", serif;
+    font-family     : var(--p2p-font-display);
     font-weight     : 700;
     font-size       : 18px;
-    color           : #f2f2fa;
+    color           : var(--p2p-inverse-text);
   }
 
   .brand-name {
-    font-family : "Cormorant Garamond", serif;
+    font-family : var(--p2p-font-display);
     font-weight : 600;
     font-size   : 22px;
-    color       : #26262e;
+    color       : var(--p2p-text);
   }
 }
 
@@ -65,13 +63,13 @@
   display       : flex;
   align-items   : center;
   gap           : 8px;
-  background    : #f4f3ee;
-  border        : 1px solid #e1dfd4;
+  background    : var(--p2p-surface-sunken);
+  border        : 1px solid var(--p2p-border);
   border-radius : 12px;
   padding       : 10px 15px;
 
   i {
-    color     : #8a8aa0;
+    color     : var(--p2p-text-faint);
     font-size : 14px;
   }
 
@@ -80,11 +78,11 @@
     border     : none;
     background : transparent;
     outline    : none;
-    font       : 400 14px "Hanken Grotesk";
-    color      : #26262e;
+    font       : 400 14px var(--p2p-font-body);
+    color      : var(--p2p-text);
 
     &::placeholder {
-      color : #9a9aaa;
+      color : var(--p2p-text-muted);
     }
   }
 }
@@ -97,14 +95,36 @@
   margin-left : auto;
 }
 
+.theme-toggle {
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  width           : 34px;
+  height          : 34px;
+  border-radius   : 999px;
+  border          : 1px solid var(--p2p-border);
+  background      : var(--p2p-surface-sunken);
+  color           : var(--p2p-primary);
+  cursor          : pointer;
+  flex-shrink     : 0;
+
+  i {
+    font-size : 15px;
+  }
+
+  &:hover {
+    background : var(--p2p-primary-tint);
+  }
+}
+
 .icon-btn {
   position        : relative;
   display         : flex;
   align-items     : center;
   gap             : 6px;
   text-decoration : none;
-  color           : #3a3a48;
-  font            : 600 13px "Hanken Grotesk";
+  color           : var(--p2p-text);
+  font            : 600 13px var(--p2p-font-body);
 
   i {
     font-size : 17px;
@@ -115,7 +135,7 @@
   }
 
   &:hover {
-    color : #37417f;
+    color : var(--p2p-primary);
   }
 }
 
@@ -127,28 +147,28 @@
   align-items: center;
   gap        : 26px;
   //overflow-x: auto;
-  border-top : 1px solid #f0efe8;
+  border-top : 1px solid var(--p2p-border-soft);
 
   a {
     text-decoration : none;
-    color           : #55556a;
-    font            : 600 13.5px "Hanken Grotesk";
+    color           : var(--p2p-text-body);
+    font            : 600 13.5px var(--p2p-font-body);
     white-space     : nowrap;
     padding         : 10px 0;
     margin-bottom   : -1px;
     border-bottom   : 2px solid transparent;
 
     &.active {
-      color        : #37417f;
-      border-color : #37417f;
+      color        : var(--p2p-primary);
+      border-color : var(--p2p-primary);
     }
 
     &.highlight-link {
-      color : #c25e3a;
+      color : var(--p2p-accent);
     }
 
     &:hover {
-      color : #37417f;
+      color : var(--p2p-primary);
     }
   }
 }
@@ -159,8 +179,8 @@
   gap           : 5px;
   background    : none;
   border        : none;
-  color         : #55556a;
-  font          : 600 13.5px "Hanken Grotesk";
+  color         : var(--p2p-text-body);
+  font          : 600 13.5px var(--p2p-font-body);
   white-space   : nowrap;
   padding       : 10px 0;
   margin-bottom : -1px;
@@ -172,7 +192,7 @@
   }
 
   &:hover {
-    color : #37417f;
+    color : var(--p2p-primary);
   }
 }
 

@@ -1,14 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap');
-
 :host {
   display: contents;
 }
 
 .footer {
-  background: #26262E;
-  color: #9A9AAA;
+  background: var(--p2p-inverse-bg);
+  color: var(--p2p-text-muted);
   margin-top: auto;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .footer-bottom {
@@ -24,7 +22,7 @@
 
 .footer-copy {
   font-size: 12px;
-  color: #6E6E80;
+  color: var(--p2p-text-faint);
 }
 
 .link-row {
@@ -33,12 +31,12 @@
   gap: 18px;
 
   a {
-    color: #9A9AAA;
+    color: var(--p2p-text-muted);
     text-decoration: none;
     font-size: 13px;
 
     &:hover {
-      color: #fff;
+      color: var(--p2p-inverse-text);
     }
   }
 }

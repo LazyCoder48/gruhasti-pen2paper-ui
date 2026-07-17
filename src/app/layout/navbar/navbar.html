@@ -18,6 +18,14 @@
     </div>
 
     <div class="header-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        [title]="theme.dark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        (click)="theme.toggle()"
+      >
+        <i [class]="theme.dark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
+      </button>
       @if (auth.isLoggedIn()) {
         <a routerLink="/gift-hamper" class="icon-btn" title="Gift Hampers">
           @if (giftHamper.hampersInCart() > 0) {

@@ -1,0 +1,208 @@
+<div class="admin-shell">
+  <nav class="admin-nav">
+    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/admin/inventory" routerLinkActive="active">Inventory</a>
+    <a routerLink="/admin/email-templates" routerLinkActive="active">Email templates</a>
+    <a routerLink="/" class="back-link"><i class="pi pi-arrow-left"></i> Back to store</a>
+  </nav>
+
+  <div class="admin-body">
+    <div class="admin-header">
+      <h1>Email templates</h1>
+    </div>
+    <p class="subtitle">
+      Edit the copy sent to customers when an order is placed or its status changes. Changes apply to the
+      next email sent — no code or template changes needed.
+    </p>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="hint">Loading templates…</p>
+    } @else {
+      <div class="template-card">
+        <h2>Order placed</h2>
+        <p class="card-hint">Sent to a customer right after they place an order.</p>
+
+        <label>
+          Subject
+          <input
+            type="text"
+            [ngModel]="orderPlaced().subject"
+            (ngModelChange)="updateOrderPlaced('subject', $event)"
+            name="opSubject"
+          />
+        </label>
+        <label>
+          Heading
+          <input
+            type="text"
+            [ngModel]="orderPlaced().heading"
+            (ngModelChange)="updateOrderPlaced('heading', $event)"
+            name="opHeading"
+          />
+        </label>
+        <label>
+          Body text
+          <textarea
+            rows="3"
+            [ngModel]="orderPlaced().bodyText"
+            (ngModelChange)="updateOrderPlaced('bodyText', $event)"
+            name="opBody"
+          ></textarea>
+        </label>
+        <div class="field-row">
+          <label>
+            Button label
+            <input
+              type="text"
+              [ngModel]="orderPlaced().buttonLabel"
+              (ngModelChange)="updateOrderPlaced('buttonLabel', $event)"
+              name="opButtonLabel"
+            />
+          </label>
+          <label>
+            Button URL
+            <input
+              type="text"
+              [ngModel]="orderPlaced().buttonUrl"
+              (ngModelChange)="updateOrderPlaced('buttonUrl', $event)"
+              name="opButtonUrl"
+            />
+          </label>
+        </div>
+
+        <div class="header-image-field">
+          <span class="header-image-label">Header image</span>
+          @if (orderPlacedHeaderImagePresent()) {
+            <div class="header-image-preview">
+              <img [src]="headerImageUrl('ORDER_PLACED')" alt="Header banner preview" />
+              <p-button
+                label="Remove image"
+                severity="danger"
+                [text]="true"
+                [loading]="uploadingOrderPlacedHeaderImage()"
+                [disabled]="uploadingOrderPlacedHeaderImage()"
+                (onClick)="removeHeaderImage('ORDER_PLACED')"
+              />
+            </div>
+          } @else {
+            <p class="hint">No header image — using the default Pen2Paper logo header.</p>
+          }
+          <input
+            type="file"
+            accept="image/*"
+            [disabled]="uploadingOrderPlacedHeaderImage()"
+            (change)="onHeaderImageSelected('ORDER_PLACED', $event)"
+          />
+        </div>
+
+        <div class="form-actions">
+          @if (savedOrderPlaced()) {
+            <span class="saved-hint">Saved</span>
+          }
+          <p-button
+            [label]="savingOrderPlaced() ? 'Saving…' : 'Save'"
+            [loading]="savingOrderPlaced()"
+            [disabled]="savingOrderPlaced()"
+            (onClick)="save('ORDER_PLACED')"
+          />
+        </div>
+      </div>
+
+      <div class="template-card">
+        <h2>Order status update</h2>
+        <p class="card-hint">Sent whenever an admin changes an order's status.</p>
+
+        <label>
+          Subject
+          <input
+            type="text"
+            [ngModel]="orderStatusUpdate().subject"
+            (ngModelChange)="updateOrderStatusUpdate('subject', $event)"
+            name="osuSubject"
+          />
+        </label>
+        <label>
+          Heading
+          <input
+            type="text"
+            [ngModel]="orderStatusUpdate().heading"
+            (ngModelChange)="updateOrderStatusUpdate('heading', $event)"
+            name="osuHeading"
+          />
+        </label>
+        <label>
+          Body text
+          <textarea
+            rows="3"
+            [ngModel]="orderStatusUpdate().bodyText"
+            (ngModelChange)="updateOrderStatusUpdate('bodyText', $event)"
+            name="osuBody"
+          ></textarea>
+        </label>
+        <div class="field-row">
+          <label>
+            Button label
+            <input
+              type="text"
+              [ngModel]="orderStatusUpdate().buttonLabel"
+              (ngModelChange)="updateOrderStatusUpdate('buttonLabel', $event)"
+              name="osuButtonLabel"
+            />
+          </label>
+          <label>
+            Button URL
+            <input
+              type="text"
+              [ngModel]="orderStatusUpdate().buttonUrl"
+              (ngModelChange)="updateOrderStatusUpdate('buttonUrl', $event)"
+              name="osuButtonUrl"
+            />
+          </label>
+        </div>
+
+        <div class="header-image-field">
+          <span class="header-image-label">Header image</span>
+          @if (orderStatusUpdateHeaderImagePresent()) {
+            <div class="header-image-preview">
+              <img [src]="headerImageUrl('ORDER_STATUS_UPDATE')" alt="Header banner preview" />
+              <p-button
+                label="Remove image"
+                severity="danger"
+                [text]="true"
+                [loading]="uploadingOrderStatusUpdateHeaderImage()"
+                [disabled]="uploadingOrderStatusUpdateHeaderImage()"
+                (onClick)="removeHeaderImage('ORDER_STATUS_UPDATE')"
+              />
+            </div>
+          } @else {
+            <p class="hint">No header image — using the default Pen2Paper logo header.</p>
+          }
+          <input
+            type="file"
+            accept="image/*"
+            [disabled]="uploadingOrderStatusUpdateHeaderImage()"
+            (change)="onHeaderImageSelected('ORDER_STATUS_UPDATE', $event)"
+          />
+        </div>
+
+        <div class="form-actions">
+          @if (savedOrderStatusUpdate()) {
+            <span class="saved-hint">Saved</span>
+          }
+          <p-button
+            [label]="savingOrderStatusUpdate() ? 'Saving…' : 'Save'"
+            [loading]="savingOrderStatusUpdate()"
+            [disabled]="savingOrderStatusUpdate()"
+            (onClick)="save('ORDER_STATUS_UPDATE')"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

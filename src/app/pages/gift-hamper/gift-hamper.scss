@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: var(--p2p-font-body);
 }
 
 .hamper-container {
@@ -13,22 +11,22 @@
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--p2p-font-display);
   font-weight: 600;
   font-size: 30px;
-  color: #26262E;
+  color: var(--p2p-text);
   margin: 0;
 }
 
 h2 {
-  font: 800 15px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 15px var(--p2p-font-body);
+  color: var(--p2p-text);
   margin: 0 0 14px;
 }
 
 .subtitle {
-  font: 500 13px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 13px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin: 6px 0 22px;
 }
 
@@ -39,14 +37,14 @@ h2 {
 }
 
 .modal-hamper-card {
-  border: 1px solid #E1DFD4;
+  border: 1px solid var(--p2p-border);
   border-radius: 10px;
   padding: 12px 14px;
 }
 
 .modal-hamper-qty {
-  font: 800 12.5px 'Hanken Grotesk';
-  color: #37417F;
+  font: 800 12.5px var(--p2p-font-body);
+  color: var(--p2p-primary);
   margin-bottom: 8px;
 }
 
@@ -59,13 +57,13 @@ h2 {
   gap: 4px;
 
   li {
-    font: 500 13px 'Hanken Grotesk';
-    color: #26262E;
+    font: 500 13px var(--p2p-font-body);
+    color: var(--p2p-text);
   }
 }
 
 .hint {
-  color: #55556A;
+  color: var(--p2p-text-body);
 }
 
 .hamper-body {
@@ -85,8 +83,8 @@ h2 {
 
 .item-card {
   position: relative;
-  background: #FFFFFF;
-  border: 1.5px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1.5px solid var(--p2p-border);
   border-radius: 12px;
   padding: 12px;
   cursor: pointer;
@@ -101,8 +99,8 @@ h2 {
   }
 
   &.selected {
-    border-color: #37417F;
-    background: #F2F2FA;
+    border-color: var(--p2p-primary);
+    background: var(--p2p-primary-tint);
   }
 
   &.disabled {
@@ -120,39 +118,39 @@ h2 {
 }
 
 .item-name {
-  font: 700 13px 'Hanken Grotesk';
-  color: #26262E;
+  font: 700 13px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .item-variant {
-  font: 500 11.5px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 11.5px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin: 2px 0 4px;
 }
 
 .item-price {
-  font: 800 14px 'Hanken Grotesk';
-  color: #26262E;
+  font: 800 14px var(--p2p-font-body);
+  color: var(--p2p-text);
 }
 
 .item-stock {
-  font: 700 10.5px 'Hanken Grotesk';
+  font: 700 10.5px var(--p2p-font-body);
   margin-top: 4px;
 
   &.low {
-    color: #B58A00;
+    color: var(--p2p-warning);
   }
 
   &.out {
-    color: #B3261E;
+    color: var(--p2p-danger);
   }
 }
 
 .hamper-basket {
   width: 340px;
   flex-shrink: 0;
-  background: #FFFFFF;
-  border: 1px solid #E1DFD4;
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
   border-radius: 12px;
   padding: 22px;
   position: sticky;
@@ -170,8 +168,8 @@ h2 {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font: 500 12.5px 'Hanken Grotesk';
-  color: #55556A;
+  font: 500 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
 
   span:first-child {
     min-width: 0;
@@ -183,19 +181,19 @@ h2 {
 
 .divider {
   height: 1px;
-  background: #EDEBE2;
+  background: var(--p2p-surface-hover);
   margin: 12px 0 16px;
 }
 
 .qty-label-text {
-  font: 600 12px 'Hanken Grotesk';
-  color: #55556A;
+  font: 600 12px var(--p2p-font-body);
+  color: var(--p2p-text-body);
   margin-bottom: 8px;
 }
 
 .availability-hint {
-  font: 500 11.5px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 11.5px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin: 0 0 14px;
 }
 
@@ -204,8 +202,8 @@ h2 {
   justify-content: space-between;
 
   &.total {
-    font: 800 16px 'Hanken Grotesk';
-    color: #26262E;
+    font: 800 16px var(--p2p-font-body);
+    color: var(--p2p-text);
     margin-bottom: 16px;
 
     span:last-child {
@@ -215,8 +213,8 @@ h2 {
 }
 
 .validation-hint {
-  font: 500 11.5px 'Hanken Grotesk';
-  color: #9A9AAA;
+  font: 500 11.5px var(--p2p-font-body);
+  color: var(--p2p-text-muted);
   margin: 10px 0 0;
   text-align: center;
 }
