@@ -1,0 +1,93 @@
+<div class="admin-shell">
+  <app-admin-nav />
+
+  <div class="admin-body">
+    <div class="admin-header">
+      <h1>Sub-category management</h1>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <form class="subcategory-form" (ngSubmit)="addSubCategory()">
+      <h2>Add sub-category</h2>
+
+      <div class="field-row">
+        <label>
+          Category
+          <select [ngModel]="newCategoryId()" (ngModelChange)="newCategoryId.set($event)" name="categoryId">
+            <option value="" disabled>Select a category</option>
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Name
+          <input
+            type="text"
+            [ngModel]="newName()"
+            (ngModelChange)="newName.set($event)"
+            name="name"
+            placeholder="Sub-category name"
+          />
+        </label>
+        <label class="active-checkbox">
+          <input
+            type="checkbox"
+            [ngModel]="newActive()"
+            (ngModelChange)="newActive.set($event)"
+            name="active"
+          />
+          Active
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <p-button
+          type="submit"
+          [label]="saving() ? 'Adding…' : 'Add sub-category'"
+          [loading]="saving()"
+          [disabled]="saving()"
+        />
+      </div>
+    </form>
+
+    @if (loading()) {
+      <p class="hint">Loading sub-categories…</p>
+    } @else if (subCategories().length === 0) {
+      <p class="hint">No sub-categories yet.</p>
+    } @else {
+      <p-table [value]="subCategories()" styleClass="subcategory-table" [tableStyle]="{ 'min-width': '100%' }">
+        <ng-template #header>
+          <tr>
+            <th>Category</th>
+            <th>Name</th>
+            <th>Active</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-subCategory>
+          <tr>
+            <td>{{ subCategory.categoryName }}</td>
+            <td>{{ subCategory.name }}</td>
+            <td>
+              <input type="checkbox" [checked]="subCategory.active" (change)="toggleActive(subCategory)" />
+            </td>
+            <td class="actions">
+              <div class="actions-inner">
+                <p-button
+                  label="Delete"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="deleteSubCategory(subCategory)"
+                />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </div>
+</div>
