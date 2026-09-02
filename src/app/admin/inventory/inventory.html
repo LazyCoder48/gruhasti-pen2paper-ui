@@ -1,12 +1,5 @@
 <div class="admin-shell">
-  <nav class="admin-nav">
-    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
-    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
-    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
-    <a routerLink="/admin/inventory" routerLinkActive="active">Inventory</a>
-    <a routerLink="/admin/email-templates" routerLinkActive="active">Email templates</a>
-    <a routerLink="/" class="back-link"><i class="pi pi-arrow-left"></i> Back to store</a>
-  </nav>
+  <app-admin-nav />
 
   <div class="admin-body">
     <div class="admin-header">
@@ -26,7 +19,6 @@
           <tr>
             <th>Product</th>
             <th>Variant</th>
-            <th>SKU</th>
             <th>Price</th>
             <th>Stock</th>
             <th></th>
@@ -36,7 +28,6 @@
           <tr [class]="stockLevel(item.stock)">
             <td>{{ item.productName }}</td>
             <td>{{ item.variant }}</td>
-            <td>{{ item.sku || '—' }}</td>
             <td>₹{{ item.price }}</td>
             <td>
               <p-tag styleClass="stock-badge" [severity]="stockSeverity(item.stock)">{{ item.stock }}</p-tag>

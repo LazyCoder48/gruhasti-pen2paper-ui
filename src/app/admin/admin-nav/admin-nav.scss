@@ -1,0 +1,27 @@
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 34px;
+  background: var(--p2p-surface);
+  border-bottom: 1px solid var(--p2p-border);
+
+  a {
+    font: 600 13px var(--p2p-font-body);
+    color: var(--p2p-text-body);
+    text-decoration: none;
+
+    &.active {
+      color: var(--p2p-primary);
+      font-weight: 800;
+    }
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: var(--p2p-text-muted);
+  }
+}

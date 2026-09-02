@@ -4,13 +4,14 @@ import { Button } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { AdminInventoryService, InventoryItem } from '../../core/admin-inventory';
+import { AdminNav } from '../admin-nav/admin-nav';
 
 const LOW_STOCK_THRESHOLD = 5;
 const MEDIUM_STOCK_THRESHOLD = 15;
 
 @Component({
   selector: 'app-inventory',
-  imports: [RouterLink, RouterLinkActive, Button, TableModule, Tag],
+  imports: [RouterLink, RouterLinkActive, Button, TableModule, Tag, AdminNav],
   templateUrl: './inventory.html',
   styleUrl: './inventory.scss',
 })

@@ -6,10 +6,11 @@ import { Button } from 'primeng/button';
 import { Tag } from 'primeng/tag';
 import { Select } from 'primeng/select';
 import { AdminOrder, AdminOrderItem, AdminOrderService, ORDER_STATUS_TRANSITIONS, OrderStatus } from '../../core/admin-order';
+import { AdminNav } from '../admin-nav/admin-nav';
 
 @Component({
   selector: 'app-order-management',
-  imports: [RouterLink, RouterLinkActive, DatePipe, FormsModule, Button, Tag, Select],
+  imports: [RouterLink, RouterLinkActive, DatePipe, FormsModule, Button, Tag, Select, AdminNav],
   templateUrl: './order-management.html',
   styleUrl: './order-management.scss',
 })

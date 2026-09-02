@@ -3,10 +3,11 @@ import { DatePipe, KeyValuePipe } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Card } from 'primeng/card';
 import { AdminDashboardService, DashboardSummary } from '../../core/admin-dashboard';
+import { AdminNav } from '../admin-nav/admin-nav';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, RouterLinkActive, DatePipe, KeyValuePipe, Card],
+  imports: [RouterLink, RouterLinkActive, DatePipe, KeyValuePipe, Card, AdminNav],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
