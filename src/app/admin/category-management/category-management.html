@@ -1,0 +1,62 @@
+<div class="admin-shell">
+  <app-admin-nav />
+
+  <div class="admin-body">
+    <div class="admin-header">
+      <h1>Category management</h1>
+      <p-button label="Add category" icon="pi pi-plus" (onClick)="openCreateForm()" />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (formOpen()) {
+      <form [formGroup]="form" (ngSubmit)="save()" class="category-form">
+        <h2>{{ editingId() ? 'Edit category' : 'New category' }}</h2>
+
+        <div class="field-row">
+          <label>
+            Name
+            <input type="text" formControlName="name" />
+          </label>
+          <label class="active-checkbox">
+            <input type="checkbox" formControlName="active" />
+            Active
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <p-button label="Cancel" severity="secondary" [outlined]="true" (onClick)="cancelForm()" />
+          <p-button
+            type="submit"
+            [label]="saving() ? 'Saving…' : 'Save category'"
+            [loading]="saving()"
+            [disabled]="saving()"
+          />
+        </div>
+      </form>
+    }
+
+    @if (loading()) {
+      <p class="hint">Loading categories…</p>
+    } @else if (categories().length === 0) {
+      <p class="hint">No categories yet.</p>
+    } @else {
+      <div class="rows">
+        @for (category of categories(); track category.id) {
+          <div class="row category-row">
+            <span class="name">{{ category.name }}</span>
+            <span class="status" [class.inactive]="!category.active">
+              {{ category.active ? 'Active' : 'Inactive' }}
+            </span>
+            <div class="actions">
+              <p-button label="Edit" [text]="true" (onClick)="openEditForm(category)" />
+              <p-button label="Delete" [text]="true" severity="danger" (onClick)="deleteCategory(category)" />
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
