@@ -70,6 +70,6 @@ export class CartService {
   }
 
   private redirectToLogin(): void {
-    window.location.href = environment.ssoLoginUrl;
+    this.auth.redirectToLogin();
   }
 }
