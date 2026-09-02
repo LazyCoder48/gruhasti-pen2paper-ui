@@ -1,12 +1,5 @@
 <div class="admin-shell">
-  <nav class="admin-nav">
-    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
-    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
-    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
-    <a routerLink="/admin/inventory" routerLinkActive="active">Inventory</a>
-    <a routerLink="/admin/email-templates" routerLinkActive="active">Email templates</a>
-    <a routerLink="/" class="back-link"><i class="pi pi-arrow-left"></i> Back to store</a>
-  </nav>
+  <app-admin-nav />
 
   <div class="admin-body">
     <div class="admin-header">
@@ -28,8 +21,26 @@
             <input type="text" formControlName="name" />
           </label>
           <label>
+            Brand
+            <p-select
+              formControlName="brandId"
+              [options]="brands()"
+              optionLabel="name"
+              optionValue="id"
+              placeholder="Select brand"
+              styleClass="admin-select"
+            />
+          </label>
+          <label>
             Category
-            <input type="text" formControlName="category" placeholder="Notebooks, Pens & ink..." />
+            <p-select
+              formControlName="categoryId"
+              [options]="categories()"
+              optionLabel="name"
+              optionValue="id"
+              placeholder="Select category"
+              styleClass="admin-select"
+            />
           </label>
           <label>
             Status
@@ -72,13 +83,58 @@
           </label>
         </div>
 
+        <div class="field-row">
+          <label>
+            Sub-category
+            <p-select
+              formControlName="subCategoryId"
+              [options]="subCategorySelectOptions()"
+              optionLabel="name"
+              optionValue="id"
+              placeholder="None"
+              styleClass="admin-select"
+            />
+          </label>
+          <label>
+            Package size
+            <input
+              type="text"
+              formControlName="packageSize"
+              placeholder="A5 · 200 pages, Pack of 10..."
+            />
+          </label>
+          <label>
+            Min. order qty
+            <input type="number" formControlName="minimumOrderQuantity" min="1" />
+          </label>
+        </div>
+
+        <label>
+          Tags (max 5)
+          <p-multiselect
+            formControlName="tagIds"
+            [options]="tags()"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Select tags"
+            [maxSelectedLabels]="5"
+            styleClass="admin-select"
+          />
+        </label>
+
         <h3>Variants</h3>
         <div class="rows" formArrayName="variants">
+          <div class="row row-header">
+            <span>Label</span>
+            <span>Price</span>
+            <span>Stock</span>
+            <span>Hamper</span>
+            <span></span>
+          </div>
           @for (group of variants.controls; track $index) {
             <div class="row" [formGroupName]="$index">
               <input type="text" formControlName="label" placeholder="Fine, A5, Pack of 10..." />
               <input type="number" formControlName="price" placeholder="Price" />
-              <input type="text" formControlName="sku" placeholder="SKU" />
               <input type="number" formControlName="stock" placeholder="Stock" />
               <label class="hamper-checkbox">
                 <input type="checkbox" formControlName="giftHamperEligible" />
@@ -104,6 +160,11 @@
 
         <h3>Specs</h3>
         <div class="rows" formArrayName="specs">
+          <div class="row spec-row row-header">
+            <span>Label</span>
+            <span>Value</span>
+            <span></span>
+          </div>
           @for (group of specs.controls; track $index) {
             <div class="row spec-row" [formGroupName]="$index">
               <input type="text" formControlName="label" placeholder="Label" />
@@ -145,6 +206,7 @@
         <ng-template #header>
           <tr>
             <th>Name</th>
+            <th>Brand</th>
             <th>Category</th>
             <th>Price</th>
             <th>Stock</th>
@@ -155,13 +217,16 @@
         <ng-template #body let-product>
           <tr>
             <td>{{ product.name }}</td>
-            <td>{{ product.category }}</td>
+            <td>{{ product.brandName }}</td>
+            <td>{{ product.categoryName }}</td>
             <td>{{ priceRange(product) }}</td>
             <td>{{ product.stockCount }}</td>
             <td><p-tag [value]="product.status" [severity]="statusSeverity(product.status)" /></td>
             <td class="actions">
-              <p-button label="Edit" [text]="true" (onClick)="openEditForm(product)" />
-              <p-button label="Delete" [text]="true" severity="danger" (onClick)="deleteProduct(product)" />
+              <div class="actions-inner">
+                <p-button label="Edit" [text]="true" (onClick)="openEditForm(product)" />
+                <p-button label="Delete" [text]="true" severity="danger" (onClick)="deleteProduct(product)" />
+              </div>
             </td>
           </tr>
         </ng-template>

@@ -21,7 +21,12 @@ export type AdminProductStatus = 'ACTIVE' | 'INACTIVE' | 'OUT_OF_STOCK';
 export interface AdminProduct {
   id: string;
   name: string;
-  category: string;
+  brandId: string;
+  brandName: string;
+  categoryId: string;
+  categoryName: string;
+  subCategoryId: string | null;
+  subCategoryName: string | null;
   tagline: string;
   description: string;
   longDescription: string;
@@ -34,11 +39,17 @@ export interface AdminProduct {
   status: AdminProductStatus;
   rating: number;
   reviewCount: number;
+  packageSize: string | null;
+  minimumOrderQuantity: number;
+  tagIds: string[];
+  tagNames: string[];
 }
 
 export interface AdminProductRequest {
   name: string;
-  category: string;
+  brandId: string;
+  categoryId: string;
+  subCategoryId: string | null;
   tagline: string;
   description: string;
   longDescription: string;
@@ -49,6 +60,9 @@ export interface AdminProductRequest {
   stockCount: number;
   specs: AdminProductSpec[];
   status: AdminProductStatus;
+  packageSize: string | null;
+  minimumOrderQuantity: number;
+  tagIds: string[];
 }
 
 @Injectable({ providedIn: 'root' })

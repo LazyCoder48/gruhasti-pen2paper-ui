@@ -1,9 +1,10 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Select } from 'primeng/select';
+import { MultiSelect } from 'primeng/multiselect';
 import { Tag } from 'primeng/tag';
 import {
   AdminProduct,
@@ -11,15 +12,34 @@ import {
   AdminProductService,
   AdminProductStatus,
 } from '../../core/admin-product';
+import { AdminBrand, AdminBrandService } from '../../core/admin-brand';
+import { AdminCategory, AdminCategoryService } from '../../core/admin-category';
+import { AdminSubCategory, AdminSubCategoryService } from '../../core/admin-subcategory';
+import { AdminTag, AdminTagService } from '../../core/admin-tag';
+import { AdminNav } from '../admin-nav/admin-nav';
 
 @Component({
   selector: 'app-product-management',
-  imports: [ReactiveFormsModule, RouterLink, RouterLinkActive, Button, TableModule, Select, Tag],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    RouterLinkActive,
+    Button,
+    TableModule,
+    Select,
+    MultiSelect,
+    Tag,
+    AdminNav,
+  ],
   templateUrl: './product-management.html',
   styleUrl: './product-management.scss',
 })
 export class ProductManagement implements OnInit {
   products = signal<AdminProduct[]>([]);
+  brands = signal<AdminBrand[]>([]);
+  categories = signal<AdminCategory[]>([]);
+  tags = signal<AdminTag[]>([]);
+  subCategoryOptions = signal<AdminSubCategory[]>([]);
   loading = signal(true);
   errorMessage = signal('');
   saving = signal(false);
@@ -29,12 +49,26 @@ export class ProductManagement implements OnInit {
 
   readonly statuses: AdminProductStatus[] = ['ACTIVE', 'INACTIVE', 'OUT_OF_STOCK'];
 
+  readonly subCategorySelectOptions = computed(() => [
+    { id: null as string | null, name: 'None' },
+    ...this.subCategoryOptions().map((sc) => ({ id: sc.id as string | null, name: sc.name })),
+  ]);
+
   form: FormGroup;
 
-  constructor(private fb: FormBuilder, private adminProductService: AdminProductService) {
+  constructor(
+    private fb: FormBuilder,
+    private adminProductService: AdminProductService,
+    private adminBrandService: AdminBrandService,
+    private adminCategoryService: AdminCategoryService,
+    private adminSubCategoryService: AdminSubCategoryService,
+    private adminTagService: AdminTagService,
+  ) {
     this.form = this.fb.group({
       name: ['', Validators.required],
-      category: ['', Validators.required],
+      brandId: ['', Validators.required],
+      categoryId: ['', Validators.required],
+      subCategoryId: [null as string | null],
       tagline: [''],
       description: [''],
       longDescription: [''],
@@ -42,14 +76,24 @@ export class ProductManagement implements OnInit {
       variantLabel: ['', Validators.required],
       originalPrice: [null],
       stockCount: [0, [Validators.required, Validators.min(0)]],
+      packageSize: [''],
+      minimumOrderQuantity: [1, [Validators.required, Validators.min(1)]],
+      tagIds: [[] as string[]],
       status: ['ACTIVE' as AdminProductStatus, Validators.required],
       variants: this.fb.array([this.newVariantGroup()]),
       specs: this.fb.array([]),
+    });
+
+    this.form.get('categoryId')!.valueChanges.subscribe((categoryId: string | null) => {
+      this.loadSubCategories(categoryId);
     });
   }
 
   ngOnInit(): void {
     this.loadProducts();
+    this.loadBrands();
+    this.loadCategories();
+    this.loadTags();
   }
 
   get variants(): FormArray {
@@ -74,7 +118,13 @@ export class ProductManagement implements OnInit {
 
   openCreateForm(): void {
     this.editingId.set(null);
-    this.form.reset({ status: 'ACTIVE', stockCount: 0 });
+    this.form.reset({
+      status: 'ACTIVE',
+      stockCount: 0,
+      minimumOrderQuantity: 1,
+      tagIds: [],
+      subCategoryId: null,
+    });
     this.variants.clear();
     this.variants.push(this.newVariantGroup());
     this.specs.clear();
@@ -85,7 +135,9 @@ export class ProductManagement implements OnInit {
     this.editingId.set(product.id);
     this.form.reset({
       name: product.name,
-      category: product.category,
+      brandId: product.brandId,
+      categoryId: product.categoryId,
+      subCategoryId: product.subCategoryId ?? null,
       tagline: product.tagline,
       description: product.description,
       longDescription: product.longDescription,
@@ -93,8 +145,15 @@ export class ProductManagement implements OnInit {
       variantLabel: product.variantLabel,
       originalPrice: product.originalPrice,
       stockCount: product.stockCount,
+      packageSize: product.packageSize ?? '',
+      minimumOrderQuantity: product.minimumOrderQuantity,
+      tagIds: product.tagIds ?? [],
       status: product.status,
     });
+
+    // Ensure the sub-category options for this product's category are loaded so
+    // subCategoryId resolves to a visible, correctly-preselected option.
+    this.loadSubCategories(product.categoryId);
 
     this.variants.clear();
     for (const v of product.variants) {
@@ -141,13 +200,21 @@ export class ProductManagement implements OnInit {
       return;
     }
 
+    const raw = this.form.value;
+
+    if ((raw.tagIds?.length ?? 0) > 5) {
+      this.errorMessage.set('You can select up to 5 tags.');
+      return;
+    }
+
     this.saving.set(true);
     this.errorMessage.set('');
 
-    const raw = this.form.value;
     const req: AdminProductRequest = {
       name: raw.name,
-      category: raw.category,
+      brandId: raw.brandId,
+      categoryId: raw.categoryId,
+      subCategoryId: raw.subCategoryId || null,
       tagline: raw.tagline,
       description: raw.description,
       longDescription: raw.longDescription,
@@ -161,6 +228,9 @@ export class ProductManagement implements OnInit {
       stockCount: raw.stockCount,
       specs: raw.specs,
       status: raw.status,
+      packageSize: raw.packageSize || null,
+      minimumOrderQuantity: raw.minimumOrderQuantity,
+      tagIds: raw.tagIds ?? [],
     };
 
     const editingId = this.editingId();
@@ -199,6 +269,46 @@ export class ProductManagement implements OnInit {
         this.loading.set(false);
       },
       error: () => this.loading.set(false),
+    });
+  }
+
+  private loadBrands(): void {
+    this.adminBrandService.list().subscribe({
+      next: (brands) => this.brands.set(brands),
+      error: () => this.brands.set([]),
+    });
+  }
+
+  private loadCategories(): void {
+    this.adminCategoryService.list().subscribe({
+      next: (categories) => this.categories.set(categories),
+      error: () => this.categories.set([]),
+    });
+  }
+
+  private loadTags(): void {
+    this.adminTagService.list().subscribe({
+      next: (tags) => this.tags.set(tags),
+      error: () => this.tags.set([]),
+    });
+  }
+
+  private loadSubCategories(categoryId: string | null | undefined): void {
+    if (!categoryId) {
+      this.subCategoryOptions.set([]);
+      this.form.get('subCategoryId')!.setValue(null, { emitEvent: false });
+      return;
+    }
+
+    this.adminSubCategoryService.list(categoryId).subscribe({
+      next: (subCategories) => {
+        this.subCategoryOptions.set(subCategories);
+        const current = this.form.get('subCategoryId')!.value;
+        if (current && !subCategories.some((sc) => sc.id === current)) {
+          this.form.get('subCategoryId')!.setValue(null);
+        }
+      },
+      error: () => this.subCategoryOptions.set([]),
     });
   }
 

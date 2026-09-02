@@ -8,34 +8,6 @@
   background: var(--p2p-bg);
 }
 
-.admin-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 16px 34px;
-  background: var(--p2p-surface);
-  border-bottom: 1px solid var(--p2p-border);
-
-  a {
-    font: 600 13px var(--p2p-font-body);
-    color: var(--p2p-text-body);
-    text-decoration: none;
-
-    &.active {
-      color: var(--p2p-primary);
-      font-weight: 800;
-    }
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-left: auto;
-    color: var(--p2p-text-muted);
-  }
-}
-
 .admin-body {
   max-width: 1100px;
   margin: 0 auto;
@@ -115,11 +87,12 @@ label {
 }
 
 :host ::ng-deep .admin-select {
-  display: block;
+  display: inline-flex;
   width: 100%;
   margin-top: 6px;
 
-  .p-select-label {
+  .p-select-label,
+  .p-multiselect-label {
     padding: 10px 12px;
     font: 500 13.5px var(--p2p-font-body);
     color: var(--p2p-text);
@@ -145,12 +118,23 @@ label {
 
 .row {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr auto auto;
+  grid-template-columns: 1.2fr 1fr 1fr auto auto;
   gap: 8px;
   align-items: center;
 
   &.spec-row {
     grid-template-columns: 1fr 1fr auto;
+  }
+
+  &.row-header {
+    padding: 0 2px;
+
+    span {
+      font: 700 11px var(--p2p-font-body);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--p2p-text-muted);
+    }
   }
 
   input {
@@ -190,6 +174,7 @@ label {
 :host ::ng-deep .btn-add-row.p-button {
   border: 1px dashed var(--p2p-primary) !important;
   background: transparent !important;
+  color: var(--p2p-primary) !important;
   border-radius: 999px;
   font-weight: 700;
 }
@@ -233,7 +218,7 @@ label {
   }
 }
 
-.actions {
+.actions-inner {
   display: flex;
   gap: 4px;
 }
