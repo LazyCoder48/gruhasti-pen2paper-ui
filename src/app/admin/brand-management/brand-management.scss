@@ -1,0 +1,201 @@
+:host {
+  display: block;
+  font-family: var(--p2p-font-body);
+}
+
+.admin-shell {
+  min-height: 100vh;
+  background: var(--p2p-bg);
+}
+
+.admin-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26px 34px 60px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: var(--p2p-font-display);
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--p2p-text);
+  margin: 0;
+}
+
+h2 {
+  font: 800 16px var(--p2p-font-body);
+  color: var(--p2p-text);
+  margin: 0 0 16px;
+}
+
+.error {
+  color: var(--p2p-danger);
+  font: 600 12.5px var(--p2p-font-body);
+  margin-bottom: 14px;
+}
+
+.hint {
+  color: var(--p2p-text-body);
+}
+
+.product-form {
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font: 600 12.5px var(--p2p-font-body);
+  color: var(--p2p-text-body);
+  margin-bottom: 12px;
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--p2p-primary-tint-border);
+    border-radius: 10px;
+    background: var(--p2p-surface);
+    font: 500 13.5px var(--p2p-font-body);
+    color: var(--p2p-text);
+    outline: none;
+    box-sizing: border-box;
+    resize: vertical;
+
+    &:focus {
+      border-color: var(--p2p-primary);
+    }
+  }
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+
+  label {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .active-toggle {
+    flex: none;
+    padding-bottom: 10px;
+  }
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+
+  &.edit-row {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  input {
+    padding: 9px 10px;
+    border: 1px solid var(--p2p-primary-tint-border);
+    border-radius: 8px;
+    background: var(--p2p-surface);
+    font: 500 12.5px var(--p2p-font-body);
+    color: var(--p2p-text);
+    outline: none;
+    box-sizing: border-box;
+  }
+}
+
+.hamper-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font: 600 11px var(--p2p-font-body);
+  color: var(--p2p-text-body);
+  white-space: nowrap;
+
+  input {
+    width: auto;
+    margin: 0;
+  }
+}
+
+:host ::ng-deep .remove-row.p-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--p2p-surface-sunken) !important;
+}
+
+:host ::ng-deep .btn-add-row.p-button {
+  border: 1px dashed var(--p2p-primary) !important;
+  background: transparent !important;
+  color: var(--p2p-primary) !important;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+:host ::ng-deep .product-table {
+  background: var(--p2p-surface);
+  border: 1px solid var(--p2p-border);
+  border-radius: 12px;
+  overflow: hidden;
+
+  .p-datatable-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    font: 500 13px var(--p2p-font-body);
+    color: var(--p2p-text);
+    border-bottom: 1px solid var(--p2p-surface-hover);
+  }
+
+  th {
+    font: 700 12px var(--p2p-font-body);
+    color: var(--p2p-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: var(--p2p-surface) !important;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.actions-inner {
+  display: flex;
+  gap: 4px;
+}
