@@ -11,6 +11,10 @@ import { Dashboard } from './admin/dashboard/dashboard';
 import { ProductManagement } from './admin/product-management/product-management';
 import { OrderManagement } from './admin/order-management/order-management';
 import { Inventory } from './admin/inventory/inventory';
+import { BrandManagement } from './admin/brand-management/brand-management';
+import { CategoryManagement } from './admin/category-management/category-management';
+import { SubcategoryManagement } from './admin/subcategory-management/subcategory-management';
+import { TagManagement } from './admin/tag-management/tag-management';
 import { EmailTemplates } from './admin/email-templates/email-templates';
 import { authGuard, adminGuard } from './core/auth-guard';
 
@@ -32,6 +36,10 @@ export const routes: Routes = [
       { path: 'products', component: ProductManagement },
       { path: 'orders', component: OrderManagement },
       { path: 'inventory', component: Inventory },
+      { path: 'brands', component: BrandManagement },
+      { path: 'categories', component: CategoryManagement },
+      { path: 'subcategories', component: SubcategoryManagement },
+      { path: 'tags', component: TagManagement },
       { path: 'email-templates', component: EmailTemplates }
     ]
   },

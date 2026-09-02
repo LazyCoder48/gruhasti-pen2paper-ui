@@ -1,0 +1,67 @@
+<div class="admin-shell">
+  <app-admin-nav />
+
+  <div class="admin-body">
+    <div class="admin-header">
+      <h1>Tag management</h1>
+      <p-button label="Add tag" icon="pi pi-plus" (onClick)="openCreateForm()" />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (formOpen()) {
+      <form [formGroup]="form" (ngSubmit)="save()" class="tag-form">
+        <h2>{{ editingId() ? 'Edit tag' : 'New tag' }}</h2>
+
+        <div class="field-row">
+          <label>
+            Name
+            <input type="text" formControlName="name" />
+          </label>
+          <label class="active-toggle">
+            <input type="checkbox" formControlName="active" />
+            Active
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <p-button label="Cancel" severity="secondary" [outlined]="true" (onClick)="cancelForm()" />
+          <p-button
+            type="submit"
+            [label]="saving() ? 'Saving…' : 'Save tag'"
+            [loading]="saving()"
+            [disabled]="saving()"
+          />
+        </div>
+      </form>
+    }
+
+    @if (loading()) {
+      <p class="hint">Loading tags…</p>
+    } @else {
+      <p-table [value]="tags()" styleClass="tag-table" [tableStyle]="{ 'min-width': '100%' }">
+        <ng-template #header>
+          <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-tag>
+          <tr>
+            <td>{{ tag.name }}</td>
+            <td><p-tag [value]="tag.active ? 'Active' : 'Inactive'" [severity]="statusSeverity(tag.active)" /></td>
+            <td class="actions">
+              <div class="actions-inner">
+                <p-button label="Edit" [text]="true" (onClick)="openEditForm(tag)" />
+                <p-button label="Delete" [text]="true" severity="danger" (onClick)="deleteTag(tag)" />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </div>
+</div>
