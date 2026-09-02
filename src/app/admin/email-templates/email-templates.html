@@ -1,12 +1,5 @@
 <div class="admin-shell">
-  <nav class="admin-nav">
-    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
-    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
-    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
-    <a routerLink="/admin/inventory" routerLinkActive="active">Inventory</a>
-    <a routerLink="/admin/email-templates" routerLinkActive="active">Email templates</a>
-    <a routerLink="/" class="back-link"><i class="pi pi-arrow-left"></i> Back to store</a>
-  </nav>
+  <app-admin-nav />
 
   <div class="admin-body">
     <div class="admin-header">
@@ -200,6 +193,96 @@
             [loading]="savingOrderStatusUpdate()"
             [disabled]="savingOrderStatusUpdate()"
             (onClick)="save('ORDER_STATUS_UPDATE')"
+          />
+        </div>
+      </div>
+
+      <div class="template-card">
+        <h2>New product added</h2>
+        <p class="card-hint">Sent to all active customers when an admin adds a new product.</p>
+
+        <label>
+          Subject
+          <input
+            type="text"
+            [ngModel]="productAdded().subject"
+            (ngModelChange)="updateProductAdded('subject', $event)"
+            name="paSubject"
+          />
+        </label>
+        <label>
+          Heading
+          <input
+            type="text"
+            [ngModel]="productAdded().heading"
+            (ngModelChange)="updateProductAdded('heading', $event)"
+            name="paHeading"
+          />
+        </label>
+        <label>
+          Body text
+          <textarea
+            rows="3"
+            [ngModel]="productAdded().bodyText"
+            (ngModelChange)="updateProductAdded('bodyText', $event)"
+            name="paBody"
+          ></textarea>
+        </label>
+        <div class="field-row">
+          <label>
+            Button label
+            <input
+              type="text"
+              [ngModel]="productAdded().buttonLabel"
+              (ngModelChange)="updateProductAdded('buttonLabel', $event)"
+              name="paButtonLabel"
+            />
+          </label>
+          <label>
+            Button URL
+            <input
+              type="text"
+              [ngModel]="productAdded().buttonUrl"
+              (ngModelChange)="updateProductAdded('buttonUrl', $event)"
+              name="paButtonUrl"
+            />
+          </label>
+        </div>
+
+        <div class="header-image-field">
+          <span class="header-image-label">Header image</span>
+          @if (productAddedHeaderImagePresent()) {
+            <div class="header-image-preview">
+              <img [src]="headerImageUrl('PRODUCT_ADDED')" alt="Header banner preview" />
+              <p-button
+                label="Remove image"
+                severity="danger"
+                [text]="true"
+                [loading]="uploadingProductAddedHeaderImage()"
+                [disabled]="uploadingProductAddedHeaderImage()"
+                (onClick)="removeHeaderImage('PRODUCT_ADDED')"
+              />
+            </div>
+          } @else {
+            <p class="hint">No header image — using the default Pen2Paper logo header.</p>
+          }
+          <input
+            type="file"
+            accept="image/*"
+            [disabled]="uploadingProductAddedHeaderImage()"
+            (change)="onHeaderImageSelected('PRODUCT_ADDED', $event)"
+          />
+        </div>
+
+        <div class="form-actions">
+          @if (savedProductAdded()) {
+            <span class="saved-hint">Saved</span>
+          }
+          <p-button
+            [label]="savingProductAdded() ? 'Saving…' : 'Save'"
+            [loading]="savingProductAdded()"
+            [disabled]="savingProductAdded()"
+            (onClick)="save('PRODUCT_ADDED')"
           />
         </div>
       </div>
